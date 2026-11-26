@@ -1,11 +1,8 @@
-using System.Collections;
+using TMPro;
 using UnityEngine;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
-
-public class EnemyMove : MonoBehaviour
+public class EnemyMove : IState
 {
-
     [SerializeField] Vector3[] position;
     public Vector3[] Position => position;
 
@@ -17,21 +14,26 @@ public class EnemyMove : MonoBehaviour
 
     [SerializeField] float moveSpeed;
 
-    private void Start()
+    public void Enter()
     {
-        StartCoroutine(MoveRoutine(position[counter]));
+        
     }
 
-    private IEnumerator MoveRoutine(Vector3 targetPosition)
+    public void Exit()
     {
-        if(counter == position.Length - 1)
+        
+    }
+
+    public void Update(StateMachine stateMachine)
+    {
+        if (counter == position.Length - 1)
         {
             roundTrip = roundTrip * (-1);
         }
 
         counter += roundTrip;
 
-        if(counter == 0)
+        if (counter == 0)
         {
             roundTrip = roundTrip * (-1);
         }
@@ -64,10 +66,5 @@ public class EnemyMove : MonoBehaviour
         }
 
         rigidbody3d.MovePosition(targetPosition);
-
-        
-
-        StartCoroutine(MoveRoutine(position[counter]));
     }
-
 }
