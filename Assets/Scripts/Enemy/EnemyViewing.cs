@@ -12,6 +12,9 @@ public class EnemyViewing : MonoBehaviour
     // Rayの最大距離
     [SerializeField] float distance = 5f;
 
+    // Ray発射位置のY軸オフセット
+    [SerializeField] float rayOriginYOffset = 0.5f;
+
     // 扇形メッシュの色
     [SerializeField] Color color = Color.red;
 
@@ -27,7 +30,9 @@ public class EnemyViewing : MonoBehaviour
 
     // 前フレームと現在フレームのヒット対象を比較し、同じColliderへのログ連続出力を防ぐ
     HashSet<Collider> previousHitColliders = new HashSet<Collider>();
-    HashSet<Collider> currentHitColliders = new HashSet<Collider>();
+    public HashSet<Collider> CurrentHitColliders { get; private set; } = new HashSet<Collider>();
+
+
 
     private void Awake()
     {
@@ -37,7 +42,7 @@ public class EnemyViewing : MonoBehaviour
 
     void Update()
     {
-        Vector3 origin = transform.position;
+        Vector3 origin = transform.position + Vector3.up * rayOriginYOffset;
         for (int i = 0; i < RayEndPoints.Length; i++)
         {
             // 正面を中心に、扇の左端から右端まで均等にRayを配置する
@@ -58,7 +63,7 @@ public class EnemyViewing : MonoBehaviour
                     continue;
                 }
 
-                currentHitColliders.Add(hitCollider);
+                CurrentHitColliders.Add(hitCollider);
                 if (!previousHitColliders.Contains(hitCollider))
                 {
                     // 新しく検知したColliderだけログに出力する
@@ -84,9 +89,9 @@ public class EnemyViewing : MonoBehaviour
 
         // 次フレームとの比較に備えて、ヒット集合を入れ替える
         HashSet<Collider> previousFrameHits = previousHitColliders;
-        previousHitColliders = currentHitColliders;
-        currentHitColliders = previousFrameHits;
-        currentHitColliders.Clear();
+        previousHitColliders = CurrentHitColliders;
+        CurrentHitColliders = previousFrameHits;
+        CurrentHitColliders.Clear();
     }
 
 }

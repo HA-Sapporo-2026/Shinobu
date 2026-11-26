@@ -61,9 +61,9 @@ public class FanMeshGenerator : MonoBehaviour
         // 配列サイズが未初期化または変更された場合のみ確保（GC発生防止）
         if (vertices == null || vertices.Length != pointCount + 1)
         {
-            vertices = new Vector3[pointCount + 1];
+            vertices  = new Vector3[pointCount + 1];
             triangles = new int[segments * 3];
-            colors = new Color[pointCount + 1];
+            colors    = new Color[pointCount + 1];
 
             for (int i = 0; i < colors.Length; i++)
             {

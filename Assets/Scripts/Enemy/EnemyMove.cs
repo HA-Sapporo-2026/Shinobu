@@ -1,18 +1,35 @@
-using TMPro;
 using UnityEngine;
+using System.Linq;
 
 public class EnemyMove : IState
 {
-    [SerializeField] Vector3[] position;
-    public Vector3[] Position => position;
+    Transform transform;
 
-    [SerializeField] Rigidbody rigidbody3d;
+    Vector3[] waypoint;
+
+    Rigidbody rigidbody3d;
+
+    EnemyViewing enemyViewing;
+
+    public Collider GetCurrentHitCollider(int index) => enemyViewing.CurrentHitColliders.ElementAt(index);
+
+    float moveSpeed;
 
     int counter = 0;
 
     int roundTrip = 1;
 
-    [SerializeField] float moveSpeed;
+    bool distanceFlag = false;
+
+    public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed,EnemyViewing enemyViewing)
+    {
+        this.transform = transform;
+        this.waypoint = waypoint;
+        this.rigidbody3d = rigidbody3d;
+        this.moveSpeed = moveSpeed;
+        this.enemyViewing = enemyViewing;
+    }
+
 
     public void Enter()
     {
@@ -26,45 +43,48 @@ public class EnemyMove : IState
 
     public void Update(StateMachine stateMachine)
     {
-        if (counter == position.Length - 1)
+        rigidbody3d.linearVelocity = (waypoint[counter] - transform.position).normalized * moveSpeed;
+
+        Vector3 position = transform.position;
+
+        Vector3 target = waypoint[counter];
+
+        position.y = 0;
+
+        target.y = 0;
+
+        rigidbody3d.rotation = Quaternion.LookRotation((target - position).normalized);
+
+        if (Mathf.Abs(transform.position.magnitude - waypoint[counter].magnitude)< 0.05f 
+            && distanceFlag)
         {
-            roundTrip = roundTrip * (-1);
+            counter += roundTrip;
+            
+            rigidbody3d.linearVelocity = Vector3.zero;
+
+            if (counter >= waypoint.Length - 1 || counter <= 0)
+            {
+                roundTrip *= -1;
+            }
+
+            distanceFlag = false;
         }
 
-        counter += roundTrip;
-
-        if (counter == 0)
+        if (Mathf.Abs(transform.position.magnitude - waypoint[counter].magnitude) > 0.05f)
         {
-            roundTrip = roundTrip * (-1);
+            distanceFlag = true;
         }
 
-        Vector3 direction = targetPosition - rigidbody3d.position;
-        direction.y = 0f;
-
-        if (direction.sqrMagnitude > 0f)
+        if (enemyViewing.CurrentHitColliders.Count > 0)
         {
-            rigidbody3d.rotation = Quaternion.LookRotation(direction);
+            Collider hitCollider = GetCurrentHitCollider(0);
+
+            if (hitCollider.name == "Player")
+            {
+                Debug.Log("A");
+            }
         }
-
-        Debug.Log(rigidbody3d.position);
-
-        if (moveSpeed <= 0f)
-        {
-            rigidbody3d.position = targetPosition;
-            yield break;
-        }
-
-        WaitForFixedUpdate waitForFixedUpdate = new WaitForFixedUpdate();
-
-        while ((targetPosition - rigidbody3d.position).sqrMagnitude > 0.0001f)
-        {
-            rigidbody3d.MovePosition(Vector3.MoveTowards(
-                rigidbody3d.position,
-                targetPosition,
-                moveSpeed * Time.fixedDeltaTime));
-            yield return waitForFixedUpdate;
-        }
-
-        rigidbody3d.MovePosition(targetPosition);
     }
+
 }
+

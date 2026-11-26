@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e47d4486770c9174098d79ce2cdc478b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FanMeshGenerator
-  enemyViewing: {fileID: 6785534380570655711}
+  enemyViewing: {fileID: 0}
 --- !u!1 &8301092976875044394
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,9 +113,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3267835078629018458}
-  - component: {fileID: 6784081580737495681}
-  - component: {fileID: 7776873762280825799}
-  - component: {fileID: 6785534380570655711}
   - component: {fileID: 6807208283437997069}
   - component: {fileID: 1745936326480219341}
   m_Layer: 0
@@ -143,54 +140,6 @@ Transform:
   - {fileID: 7709147110831127121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6784081580737495681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8301092976875044394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1c6412e02c71464b913fd40417bd016, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyMove
-  position:
-  - {x: 11, y: 0.6, z: -1}
-  - {x: 0, y: 0.6, z: 0}
-  - {x: 0, y: 0.6, z: 10}
-  - {x: 10, y: 0.6, z: 1}
-  rigidbody3d: {fileID: 6807208283437997069}
-  moveSpeed: 5
---- !u!114 &7776873762280825799
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8301092976875044394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ea54272dc8e34240ab2616024ea1d85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gizmos
-  enemyMove: {fileID: 6784081580737495681}
---- !u!114 &6785534380570655711
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8301092976875044394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 392b10e61b6b20f4eb756a3ce55b626d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyViewing
-  rayCount: 30
-  angle: 90
-  distance: 6
-  color: {r: 1, g: 0, b: 0, a: 0.4}
 --- !u!54 &6807208283437997069
 Rigidbody:
   m_ObjectHideFlags: 0
