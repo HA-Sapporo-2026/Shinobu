@@ -81,6 +81,7 @@ public class EnemyMove : IState
             Debug.Log("プレイヤー検知");
 
             stateMachine.ChangeState<EnemyChase>();
+            return;
         }
 
     }
