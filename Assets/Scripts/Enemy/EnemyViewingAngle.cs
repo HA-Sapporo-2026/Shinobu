@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class FanMeshGenerator : MonoBehaviour
+public class EnemyViewingAngle : MonoBehaviour
 {
     [SerializeField] EnemyViewing enemyViewing;
 

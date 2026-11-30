@@ -4,13 +4,15 @@ using UnityEngine;
 
 public class EnemyMove : IState
 {
-    Transform transform;
+    readonly Transform transform;
 
-    Vector3[] waypoint;
+    readonly Vector3[] waypoint;
 
-    Rigidbody rigidbody3d;
+    readonly Rigidbody rigidbody3d;
 
-    float moveSpeed;
+    readonly EnemyViewing enemyViewing;
+
+    readonly float moveSpeed;
 
     int counter = 0;
 
@@ -21,13 +23,13 @@ public class EnemyMove : IState
     HashSet<Collider> collider;
 
     public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed,
-         HashSet<Collider> collider)
+         EnemyViewing enemyViewing)
     {
         this.transform = transform;
         this.waypoint = waypoint;
         this.rigidbody3d = rigidbody3d;
         this.moveSpeed = moveSpeed;
-        this.collider = collider;
+        this.enemyViewing = enemyViewing;
     }
 
     public void Enter()
@@ -73,6 +75,8 @@ public class EnemyMove : IState
         {
             distanceFlag = true;
         }
+
+        collider = enemyViewing.ColliderGet();
 
         // ƒvƒŒƒCƒ„[‚Ì”»’è
         Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");

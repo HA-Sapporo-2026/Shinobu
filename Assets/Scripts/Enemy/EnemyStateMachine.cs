@@ -21,7 +21,7 @@ public class EnemyStateMachine : MonoBehaviour
         stateMachine.Register(new EnemyMove(
             enemyNormalStats.Transform,  enemyNormalStats.Waypoint,
             enemyNormalStats.Rigidbody3d,enemyNormalStats.MoveSpeed,
-            enemyViewing.HitColliders));
+            enemyViewing));
 
         stateMachine.Register(new EnemyChase(enemyChaseStats.NavMeshAgent,enemyChaseStats.Target));
 

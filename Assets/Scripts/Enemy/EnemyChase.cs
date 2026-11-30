@@ -3,8 +3,8 @@ using UnityEngine.AI;
 
 public class EnemyChase : IState
 {
-    GameObject target;
-    NavMeshAgent navMeshAgent;
+    readonly GameObject target;
+    readonly NavMeshAgent navMeshAgent;
 
     public EnemyChase(NavMeshAgent navMeshAgent,GameObject target)
     {
