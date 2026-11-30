@@ -36,8 +36,11 @@ public class EnemyViewing : MonoBehaviour
         RayEndPoints = new Vector3[count]; // 終点配列の初期化
     }
 
-    public HashSet<Collider> ColliderGet()
+    public HashSet<Collider> ColliderGet(float angle,float distance)
     {
+        this.angle = angle;
+        this.distance = distance;
+
         hitColliders.Clear();
         Vector3 origin = transform.position + Vector3.up * rayOriginYOffset;
 

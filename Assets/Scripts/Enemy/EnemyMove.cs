@@ -76,7 +76,7 @@ public class EnemyMove : IState
             distanceFlag = true;
         }
 
-        collider = enemyViewing.ColliderGet();
+        collider = enemyViewing.ColliderGet(90,5);
 
         // ƒvƒŒƒCƒ„[‚Ì”»’è
         Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");
