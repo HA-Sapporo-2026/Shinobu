@@ -30,7 +30,7 @@ public class EnemyViewing : MonoBehaviour
 
     // 前フレームと現在フレームのヒット対象を比較し、同じColliderへのログ連続出力を防ぐ
     HashSet<Collider> previousHitColliders = new HashSet<Collider>();
-    public HashSet<Collider> CurrentHitColliders { get; private set; } = new HashSet<Collider>();
+    HashSet<Collider> currentHitColliders = new HashSet<Collider>();
 
 
 
@@ -63,7 +63,7 @@ public class EnemyViewing : MonoBehaviour
                     continue;
                 }
 
-                CurrentHitColliders.Add(hitCollider);
+                currentHitColliders.Add(hitCollider);
                 if (!previousHitColliders.Contains(hitCollider))
                 {
                     // 新しく検知したColliderだけログに出力する
@@ -89,9 +89,9 @@ public class EnemyViewing : MonoBehaviour
 
         // 次フレームとの比較に備えて、ヒット集合を入れ替える
         HashSet<Collider> previousFrameHits = previousHitColliders;
-        previousHitColliders = CurrentHitColliders;
-        CurrentHitColliders = previousFrameHits;
-        CurrentHitColliders.Clear();
+        previousHitColliders = currentHitColliders;
+        currentHitColliders = previousFrameHits;
+        currentHitColliders.Clear();
     }
 
 }

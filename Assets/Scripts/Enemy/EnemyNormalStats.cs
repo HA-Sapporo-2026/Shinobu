@@ -8,8 +8,6 @@ public class EnemyNormalStats : MonoBehaviour
 
     [SerializeField] float moveSpeed;
 
-    [SerializeField] EnemyViewing enemyViewing;
-
     public Vector3[] Waypoint => waypoint;
 
     public Transform Transform => transform;
@@ -17,7 +15,5 @@ public class EnemyNormalStats : MonoBehaviour
     public Rigidbody Rigidbody3d => rigidbody3d;
 
     public float MoveSpeed => moveSpeed;
-
-    public EnemyViewing EnemyViewing => enemyViewing;
 }
 

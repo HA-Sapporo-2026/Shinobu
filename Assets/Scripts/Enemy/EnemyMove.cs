@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Linq;
 
 public class EnemyMove : IState
 {
@@ -9,10 +8,6 @@ public class EnemyMove : IState
 
     Rigidbody rigidbody3d;
 
-    EnemyViewing enemyViewing;
-
-    public Collider GetCurrentHitCollider(int index) => enemyViewing.CurrentHitColliders.ElementAt(index);
-
     float moveSpeed;
 
     int counter = 0;
@@ -21,13 +16,12 @@ public class EnemyMove : IState
 
     bool distanceFlag = false;
 
-    public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed,EnemyViewing enemyViewing)
+    public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed)
     {
         this.transform = transform;
         this.waypoint = waypoint;
         this.rigidbody3d = rigidbody3d;
         this.moveSpeed = moveSpeed;
-        this.enemyViewing = enemyViewing;
     }
 
 
@@ -73,16 +67,6 @@ public class EnemyMove : IState
         if (Mathf.Abs(transform.position.magnitude - waypoint[counter].magnitude) > 0.05f)
         {
             distanceFlag = true;
-        }
-
-        if (enemyViewing.CurrentHitColliders.Count > 0)
-        {
-            Collider hitCollider = GetCurrentHitCollider(0);
-
-            if (hitCollider.name == "Player")
-            {
-                Debug.Log("A");
-            }
         }
     }
 

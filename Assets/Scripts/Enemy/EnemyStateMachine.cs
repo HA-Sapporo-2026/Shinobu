@@ -12,7 +12,7 @@ public class EnemyStateMachine : MonoBehaviour
         stateMachine = new StateMachine();
 
         stateMachine.Register(new EnemyMove(enemyNormalStats.Transform,enemyNormalStats.Waypoint,
-            enemyNormalStats.Rigidbody3d,enemyNormalStats.MoveSpeed,enemyNormalStats.EnemyViewing));
+            enemyNormalStats.Rigidbody3d,enemyNormalStats.MoveSpeed));
 
         //stateMachine.Regiser(new MoveState(moveAction, transform));
 
