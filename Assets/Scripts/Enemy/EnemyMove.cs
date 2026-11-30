@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class EnemyMove : IState
@@ -16,14 +18,17 @@ public class EnemyMove : IState
 
     bool distanceFlag = false;
 
-    public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed)
+    HashSet<Collider> collider;
+
+    public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed,
+         HashSet<Collider> collider)
     {
         this.transform = transform;
         this.waypoint = waypoint;
         this.rigidbody3d = rigidbody3d;
         this.moveSpeed = moveSpeed;
+        this.collider = collider;
     }
-
 
     public void Enter()
     {
@@ -68,6 +73,16 @@ public class EnemyMove : IState
         {
             distanceFlag = true;
         }
+
+        // プレイヤーの判定
+        Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");
+        if (playerCollider != null)
+        {
+            Debug.Log("プレイヤー検知");
+
+            stateMachine.ChangeState<EnemyChase>();
+        }
+
     }
 
 }

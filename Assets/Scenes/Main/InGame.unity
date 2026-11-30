@@ -14841,6 +14841,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateMachine
   enemyNormalStats: {fileID: 168639022}
+  enemyChaseStats: {fileID: 168639026}
+  enemyViewing: {fileID: 168639023}
 --- !u!114 &168639022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14859,7 +14861,6 @@ MonoBehaviour:
   - {x: 5, y: 0, z: 15}
   rigidbody3d: {fileID: 168639017}
   moveSpeed: 3
-  enemyViewing: {fileID: 168639023}
 --- !u!114 &168639023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14877,6 +14878,20 @@ MonoBehaviour:
   distance: 5
   rayOriginYOffset: 0.5
   color: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &168639026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168639008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3436bfbc74fca049bec85867861ad8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseStats
+  target: {fileID: 1728195621}
+  navMeshAgent: {fileID: 168639015}
 --- !u!4 &613592994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8853127025111124789, guid: 95891c038aa58db4f97b0ea62804effa, type: 3}
@@ -15268,7 +15283,7 @@ Transform:
   m_GameObject: {fileID: 1728195621}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 49.5, y: 1.25, z: 20.88}
+  m_LocalPosition: {x: 0, y: 1.25, z: 0.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -15586,16 +15601,19 @@ PrefabInstance:
       addedObject: {fileID: 168639020}
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: 2
-      addedObject: {fileID: 168639019}
+      addedObject: {fileID: 168639022}
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: 3
-      addedObject: {fileID: 168639022}
+      addedObject: {fileID: 168639026}
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 168639015}
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 168639023}
+    - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 168639019}
   m_SourcePrefab: {fileID: 100100000, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

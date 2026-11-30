@@ -28,11 +28,7 @@ public class EnemyViewing : MonoBehaviour
     // 各レイの終点（ワールド座標）を外部（FanMeshGenerator）から参照できるように公開
     public Vector3[] RayEndPoints { get; private set; }
 
-    // 前フレームと現在フレームのヒット対象を比較し、同じColliderへのログ連続出力を防ぐ
-    HashSet<Collider> previousHitColliders = new HashSet<Collider>();
-    HashSet<Collider> currentHitColliders = new HashSet<Collider>();
-
-
+    public HashSet<Collider> HitColliders { private set; get; } = new HashSet<Collider>();
 
     private void Awake()
     {
@@ -42,7 +38,9 @@ public class EnemyViewing : MonoBehaviour
 
     void Update()
     {
+        HitColliders.Clear();
         Vector3 origin = transform.position + Vector3.up * rayOriginYOffset;
+
         for (int i = 0; i < RayEndPoints.Length; i++)
         {
             // 正面を中心に、扇の左端から右端まで均等にRayを配置する
@@ -53,7 +51,9 @@ public class EnemyViewing : MonoBehaviour
             RaycastHit[] hits = Physics.RaycastAll(origin, direction, distance);
             float nearestHitDistance = float.PositiveInfinity;
             Vector3 endPosition = origin + direction * distance;
+            Collider nearestBlocker = null; // 最も近い障害物
 
+            // すべてのヒットから最も近いものを見つける
             foreach (RaycastHit hit in hits)
             {
                 Collider hitCollider = hit.collider;
@@ -63,35 +63,24 @@ public class EnemyViewing : MonoBehaviour
                     continue;
                 }
 
-                currentHitColliders.Add(hitCollider);
-                if (!previousHitColliders.Contains(hitCollider))
-                {
-                    // 新しく検知したColliderだけログに出力する
-                    Debug.Log($"Ray hit: {hitCollider.name}", hitCollider);
-                }
-
-                if(hitCollider.name == "Player")
-                {
-                    continue;
-                }
-
-                // Rayの終点を最も近いColliderのヒット位置にする
+                // 最も近いヒット情報を記録
                 if (hit.distance < nearestHitDistance)
                 {
                     nearestHitDistance = hit.distance;
+                    nearestBlocker = hitCollider;
                     endPosition = hit.point;
                 }
+            }
+
+            // 最も近い障害物だけを検知対象に追加
+            if (nearestBlocker != null)
+            {
+                HitColliders.Add(nearestBlocker);
             }
 
             // 計算した終点を配列に保存
             RayEndPoints[i] = endPosition;
         }
-
-        // 次フレームとの比較に備えて、ヒット集合を入れ替える
-        HashSet<Collider> previousFrameHits = previousHitColliders;
-        previousHitColliders = currentHitColliders;
-        currentHitColliders = previousFrameHits;
-        currentHitColliders.Clear();
     }
 
 }

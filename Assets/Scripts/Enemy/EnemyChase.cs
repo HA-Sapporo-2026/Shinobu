@@ -1,21 +1,34 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyChase : MonoBehaviour
+public class EnemyChase : IState
 {
-    public GameObject target;
-    public NavMeshAgent agent;
+    GameObject target;
+    NavMeshAgent navMeshAgent;
 
-    void Start()
+    public EnemyChase(NavMeshAgent navMeshAgent,GameObject target)
     {
-        agent = GetComponent<NavMeshAgent>();
+        this.navMeshAgent = navMeshAgent;
+        this.target = target;
     }
 
-    void Update()
+    public void Enter()
+    {
+        navMeshAgent.enabled = true;
+    }
+
+    public void Exit()
+    {
+        navMeshAgent.enabled = false;
+    }
+
+    public void Update(StateMachine stateMachine)
     {
         if (target)
         {
-            agent.destination = target.transform.position;
+            navMeshAgent.destination = target.transform.position;
         }
     }
+
+  
 }
