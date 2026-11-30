@@ -66,11 +66,18 @@ public class EnemyViewing : MonoBehaviour
                     continue;
                 }
 
+                nearestBlocker = hitCollider;
+
+                if (hitCollider.name == "Player")
+                {
+                    continue;
+                }
+
                 // 最も近いヒット情報を記録
                 if (hit.distance < nearestHitDistance)
                 {
                     nearestHitDistance = hit.distance;
-                    nearestBlocker = hitCollider;
+                    
                     endPosition = hit.point;
                 }
             }
