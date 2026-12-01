@@ -11,13 +11,20 @@ public class EnemyChase : IState
 
     readonly EnemyViewing enemyViewing;
 
+    readonly float searchAngle;
+
+    readonly float searchDistance;
+
     HashSet<Collider> collider;
 
-    public EnemyChase(NavMeshAgent navMeshAgent,GameObject target, EnemyViewing enemyViewing)
+    public EnemyChase(NavMeshAgent navMeshAgent,GameObject target, EnemyViewing enemyViewing,
+        float searchAngle, float searchDistance)
     {
         this.navMeshAgent = navMeshAgent;
         this.target = target;
         this.enemyViewing = enemyViewing;
+        this.searchAngle = searchAngle;
+        this.searchDistance = searchDistance;
     }
 
     public void Enter()
@@ -37,7 +44,7 @@ public class EnemyChase : IState
             navMeshAgent.destination = target.transform.position;
         }
 
-        collider = enemyViewing.ColliderGet(360,10);
+        collider = enemyViewing.ColliderGet(searchAngle,searchDistance);
 
         Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");
 
@@ -47,5 +54,5 @@ public class EnemyChase : IState
         }
     }
 
-  
+   
 }

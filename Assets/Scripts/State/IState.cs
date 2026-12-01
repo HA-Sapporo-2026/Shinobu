@@ -15,5 +15,4 @@ public interface IState
     /// 更新処理
     /// </summary>
     void Update(StateMachine stateMachine);
-
 }

@@ -14799,9 +14799,9 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 1000
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 360
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -14842,6 +14842,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateMachine
   enemyNormalStats: {fileID: 168639022}
   enemyChaseStats: {fileID: 168639026}
+  enemyLossStats: {fileID: 168639029}
   enemyViewing: {fileID: 168639023}
 --- !u!114 &168639022
 MonoBehaviour:
@@ -14861,6 +14862,9 @@ MonoBehaviour:
   - {x: 5, y: 0, z: 15}
   rigidbody3d: {fileID: 168639017}
   moveSpeed: 3
+  searchAngle: 90
+  searchDistance: 5
+  rookTime: 1
 --- !u!114 &168639023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14892,6 +14896,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseStats
   target: {fileID: 1728195621}
   navMeshAgent: {fileID: 168639015}
+  searchAngle: 360
+  searchDistance: 10
+--- !u!114 &168639029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168639008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ba4b47fbd3e244d8e1742af3973024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLossStats
+  navMeshAgent: {fileID: 168639015}
+  searchAngle: 90
+  searchDistance: 5
 --- !u!4 &613592994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8853127025111124789, guid: 95891c038aa58db4f97b0ea62804effa, type: 3}
@@ -15410,7 +15431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3267835078629018458, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.78
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3267835078629018458, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -15489,6 +15510,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: 3
       addedObject: {fileID: 168639026}
+    - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
+      insertIndex: 4
+      addedObject: {fileID: 168639029}
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 168639015}

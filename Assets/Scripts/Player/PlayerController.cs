@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Transform playerObject;
 
     [SerializeField] PlayerAlterEgoManager playerAlterEgoManager;
+
     float alterEgoTime;
 
     [SerializeField] float wallCollisionToleranceRange = 0.5f; // 壁判定の範囲

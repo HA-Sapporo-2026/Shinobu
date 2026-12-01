@@ -2,8 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 public class EnemyLoss : IState
 {
@@ -15,18 +13,23 @@ public class EnemyLoss : IState
 
     readonly Transform transform;
 
+    readonly float searchAngle;
+
+    readonly float searchDistance;
+
     HashSet<Collider> collider;
 
 
     public EnemyLoss(Vector3 position,NavMeshAgent navMeshAgent,EnemyViewing enemyViewing,
-        Transform transform)
+        Transform transform, float searchAngle, float searchDistance)
     {
         this.position = position;
         this.navMeshAgent = navMeshAgent;
         this.enemyViewing = enemyViewing;
         this.transform = transform;
+        this.searchAngle = searchAngle;
+        this.searchDistance = searchDistance;
     }
-
 
     public void Enter()
     {
@@ -45,7 +48,7 @@ public class EnemyLoss : IState
             navMeshAgent.destination = position;
         }
 
-        collider = enemyViewing.ColliderGet(90,5);
+        collider = enemyViewing.ColliderGet(searchAngle, searchDistance);
 
         Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");
 

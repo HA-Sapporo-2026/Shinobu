@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyViewing : MonoBehaviour
 {
     // 扇状に飛ばすRayの本数。終点を使ったメッシュ生成のため2本以上にする
-    [SerializeField, Min(2)] int rayCount = 30;
+    [SerializeField, Min(2)] int rayCount = 30; 
 
     // 敵の正面を中心としたRayの広がり角度
     [SerializeField, Range(0f, 360f)] float angle = 90f;
