@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyViewing : MonoBehaviour
 {
     // 扇状に飛ばすRayの本数。終点を使ったメッシュ生成のため2本以上にする
-    [SerializeField, Min(2)] int rayCount = 30;
+    [SerializeField, Min(2)] int rayCount = 30; 
 
     // 敵の正面を中心としたRayの広がり角度
     [SerializeField, Range(0f, 360f)] float angle = 90f;
@@ -28,7 +28,7 @@ public class EnemyViewing : MonoBehaviour
     // 各レイの終点（ワールド座標）を外部（FanMeshGenerator）から参照できるように公開
     public Vector3[] RayEndPoints { get; private set; }
 
-    public HashSet<Collider> HitColliders { private set; get; } = new HashSet<Collider>();
+    HashSet<Collider> hitColliders = new HashSet<Collider>();
 
     private void Awake()
     {
@@ -36,9 +36,12 @@ public class EnemyViewing : MonoBehaviour
         RayEndPoints = new Vector3[count]; // 終点配列の初期化
     }
 
-    void Update()
+    public HashSet<Collider> ColliderGet(float angle,float distance)
     {
-        HitColliders.Clear();
+        this.angle = angle;
+        this.distance = distance;
+
+        hitColliders.Clear();
         Vector3 origin = transform.position + Vector3.up * rayOriginYOffset;
 
         for (int i = 0; i < RayEndPoints.Length; i++)
@@ -63,11 +66,18 @@ public class EnemyViewing : MonoBehaviour
                     continue;
                 }
 
+                nearestBlocker = hitCollider;
+
+                if (hitCollider.name == "Player")
+                {
+                    continue;
+                }
+
                 // 最も近いヒット情報を記録
                 if (hit.distance < nearestHitDistance)
                 {
                     nearestHitDistance = hit.distance;
-                    nearestBlocker = hitCollider;
+                    
                     endPosition = hit.point;
                 }
             }
@@ -75,12 +85,14 @@ public class EnemyViewing : MonoBehaviour
             // 最も近い障害物だけを検知対象に追加
             if (nearestBlocker != null)
             {
-                HitColliders.Add(nearestBlocker);
+                hitColliders.Add(nearestBlocker);
             }
 
             // 計算した終点を配列に保存
             RayEndPoints[i] = endPosition;
         }
+
+        return hitColliders;
     }
 
 }

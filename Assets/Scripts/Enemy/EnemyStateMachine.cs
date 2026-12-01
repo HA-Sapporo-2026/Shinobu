@@ -8,6 +8,8 @@ public class EnemyStateMachine : MonoBehaviour
 
     [SerializeField] EnemyChaseStats enemyChaseStats;
 
+    [SerializeField] EnemyLossStats enemyLossStats;
+
     [SerializeField] EnemyViewing enemyViewing;
 
 
@@ -19,9 +21,21 @@ public class EnemyStateMachine : MonoBehaviour
         stateMachine.Register(new EnemyMove(
             enemyNormalStats.Transform,  enemyNormalStats.Waypoint,
             enemyNormalStats.Rigidbody3d,enemyNormalStats.MoveSpeed,
-            enemyViewing.HitColliders));
+            enemyViewing,
+            enemyNormalStats.SearchAngle,enemyNormalStats.SearchDistance,
+            enemyNormalStats.RookTime));
 
-        stateMachine.Register(new EnemyChase(enemyChaseStats.NavMeshAgent,enemyChaseStats.Target));
+        stateMachine.Register(new EnemyChase(
+            enemyChaseStats.NavMeshAgent,
+            enemyChaseStats.Target, 
+            enemyViewing,
+            enemyChaseStats.SearchAngle, enemyChaseStats.SearchDistance));
+
+        stateMachine.Register(new EnemyLoss(
+            enemyNormalStats.Waypoint[0],
+            enemyLossStats.NavMeshAgent, 
+            enemyViewing,transform,
+            enemyLossStats.SearchAngle,enemyLossStats.SearchDistance));
 
         stateMachine.SetInitialState<EnemyMove>();
     }

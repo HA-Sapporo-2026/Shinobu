@@ -14799,9 +14799,9 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 1000
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 360
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -14842,6 +14842,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateMachine
   enemyNormalStats: {fileID: 168639022}
   enemyChaseStats: {fileID: 168639026}
+  enemyLossStats: {fileID: 168639029}
   enemyViewing: {fileID: 168639023}
 --- !u!114 &168639022
 MonoBehaviour:
@@ -14861,6 +14862,9 @@ MonoBehaviour:
   - {x: 5, y: 0, z: 15}
   rigidbody3d: {fileID: 168639017}
   moveSpeed: 3
+  searchAngle: 90
+  searchDistance: 5
+  rookTime: 1
 --- !u!114 &168639023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14892,6 +14896,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseStats
   target: {fileID: 1728195621}
   navMeshAgent: {fileID: 168639015}
+  searchAngle: 360
+  searchDistance: 10
+--- !u!114 &168639029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168639008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ba4b47fbd3e244d8e1742af3973024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLossStats
+  navMeshAgent: {fileID: 168639015}
+  searchAngle: 90
+  searchDistance: 5
 --- !u!4 &613592994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8853127025111124789, guid: 95891c038aa58db4f97b0ea62804effa, type: 3}
@@ -15264,7 +15285,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1728195622}
-  - component: {fileID: 1728195623}
   - component: {fileID: 1728195624}
   - component: {fileID: 1728195625}
   m_Layer: 0
@@ -15283,129 +15303,14 @@ Transform:
   m_GameObject: {fileID: 1728195621}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.25, z: 0.76}
+  m_LocalPosition: {x: 47.4, y: 1.25, z: 0.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1184468317}
   - {fileID: 613592994}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1728195623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1728195621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53edaa0a4c274144ab1f41e2a29d9b3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveAction:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: b038001e-7ac9-400b-9710-66bc0614ddcf
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: WASD
-      m_Id: 5cb79300-387c-4f49-888c-35aa0fc5c824
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 4
-    - m_Name: up
-      m_Id: ca4a4962-659b-4f8e-b7fb-5f6931223e04
-      m_Path: <Keyboard>/w
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: down
-      m_Id: de60d469-0bbd-4d03-b38e-ea6015191d7a
-      m_Path: <Keyboard>/s
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: left
-      m_Id: 6e8a0603-4d31-4c6b-9f77-975722821a36
-      m_Path: <Keyboard>/a
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: right
-      m_Id: 89a0ff66-5d51-4549-8ccb-07aa3b803475
-      m_Path: <Keyboard>/d
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    m_Flags: 0
-    m_Priority: 0
-  hideAction:
-    m_Name: Hide
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: eca3490c-1aca-47fc-82fb-6e224f667de1
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: f470fc97-8e74-4678-8b55-b84a99aa249f
-      m_Path: <Keyboard>/ctrl
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Hide
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  stepAction:
-    m_Name: Step
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 030c8683-c870-4eb1-b02e-25c1507c0119
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 4b37c0f7-c564-4a18-918c-2be3dd8d648a
-      m_Path: <Keyboard>/space
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Step
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 45cf658c-f048-4556-b730-707d1a13ad42
-      m_Path: <Keyboard>/m
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Step
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  moveSpeed: 5
-  stepDistance: 10
-  coolTime: 0
-  invincibilityFlag: 1
-  stepTime: 0.2
-  rigidbody3d: {fileID: 1728195624}
-  playerObject: {fileID: 613592994}
-  playerAlterEgoManager: {fileID: 1817537600}
-  wallCollisionToleranceRange: 0.7
 --- !u!54 &1728195624
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -15526,7 +15431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3267835078629018458, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.78
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3267835078629018458, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -15605,6 +15510,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: 3
       addedObject: {fileID: 168639026}
+    - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
+      insertIndex: 4
+      addedObject: {fileID: 168639029}
     - targetCorrespondingSourceObject: {fileID: 8301092976875044394, guid: baaf1691137678f48aa755b8ff9f8a7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 168639015}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 
 /// <summary>
 /// 状態を制御するクラス
@@ -15,11 +16,11 @@ public class StateMachine
     /// <summary>
     /// 現在動作している状態(State)
     /// </summary>
-    IState cureentState;
+    IState currentState;
 
     public void Update()
     {
-        cureentState?.Update(this);
+        currentState?.Update(this);
     }
 
     public void Register(IState state)
@@ -38,12 +39,27 @@ public class StateMachine
         IState newState = states.First(x => x.GetType() == typeof(TState));
 
         // 現在の状態の終了処理を呼ぶ
-        cureentState?.Exit();
+        currentState?.Exit();
 
         // 新しい状態に切り替える
-        cureentState = newState;
+        currentState = newState;
 
         //　新しい状態の開始処理をを呼ぶ
-        cureentState?.Enter();
+        currentState?.Enter();
+    }
+
+    public void ChangeState<TState>(IState state) where TState : EnemyRotation 
+    {
+        // 切り替えたい状態が登録されているかを確認する
+        IState newState = states.First(x => x.GetType() == typeof(TState));
+
+        // 現在の状態の終了処理を呼ぶ
+        currentState?.Exit();
+
+        // 新しい状態に切り替える
+        currentState = newState;
+
+        //　新しい状態の開始処理をを呼ぶ
+        currentState?.Enter();
     }
 }
