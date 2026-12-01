@@ -15264,9 +15264,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1728195622}
-  - component: {fileID: 1728195628}
-  - component: {fileID: 1728195627}
-  - component: {fileID: 1728195626}
   - component: {fileID: 1728195624}
   - component: {fileID: 1728195625}
   m_Layer: 0
@@ -15287,7 +15284,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 47.4, y: 1.25, z: 0.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1184468317}
   - {fileID: 613592994}
@@ -15341,132 +15338,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2, z: 1}
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &1728195626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1728195621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 909cf1ebb112bbc49bc3f9a74d0b2784, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  moveSpeed: 3
-  rigidbody3d: {fileID: 1728195624}
---- !u!114 &1728195627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1728195621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd5c33f9310fa8c498120cb8bbc8a2fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
-  moveAction:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 81f75697-e845-4d06-a71e-f97bb397c2b2
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: WASD
-      m_Id: a49f649a-803f-479b-899a-6207e3a104e2
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 4
-    - m_Name: up
-      m_Id: f463d986-f74e-4701-baaa-bb1aa364b1ed
-      m_Path: <Keyboard>/w
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: down
-      m_Id: b5734812-0688-4c88-ba79-28db0e2612ab
-      m_Path: <Keyboard>/s
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: left
-      m_Id: a0714a88-f72f-4f31-a326-204025057beb
-      m_Path: <Keyboard>/a
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: right
-      m_Id: ca9aef5a-f163-40a9-8697-40bd8a40c978
-      m_Path: <Keyboard>/d
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    m_Flags: 0
-    m_Priority: 0
-  hideAction:
-    m_Name: Hide
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: b8bd740b-8136-481b-b703-98315615aac9
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 8ae3dd1b-aeac-43c3-8b20-2eea890d3965
-      m_Path: <Keyboard>/ctrl
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Hide
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  stepAction:
-    m_Name: Step
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: ebbb80c0-7291-4526-bd51-a567b217ba62
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 729fceab-dc42-4ec8-911d-1c57f619742d
-      m_Path: <Keyboard>/space
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Step
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
---- !u!114 &1728195628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1728195621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d0dc994e6933d549926a4cca8d928d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
-  inputManager: {fileID: 1728195627}
-  playerMove: {fileID: 1728195626}
 --- !u!1 &1817537599
 GameObject:
   m_ObjectHideFlags: 0
