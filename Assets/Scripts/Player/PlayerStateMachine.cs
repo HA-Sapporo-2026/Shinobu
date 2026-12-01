@@ -12,11 +12,11 @@ public class PlayerStateMachine : MonoBehaviour
     {
         stateMachine = new StateMachine();
 
-        //stateMachine.Register(new PlayerController(
-        //    playerMove,
-        //    inputManager.MoveAction, inputManager.HideAction, inputManager.StepAction));
+        stateMachine.Register(new PlayerController(
+            playerMove,
+            inputManager.MoveAction, inputManager.HideAction, inputManager.StepAction));
 
-        //stateMachine.SetInitialState<PlayerController>();
+        stateMachine.SetInitialState<PlayerController>();
     }
 
     // Update is called once per frame

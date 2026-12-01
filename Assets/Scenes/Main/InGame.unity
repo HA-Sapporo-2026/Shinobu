@@ -15287,6 +15287,9 @@ GameObject:
   - component: {fileID: 1728195622}
   - component: {fileID: 1728195624}
   - component: {fileID: 1728195625}
+  - component: {fileID: 1728195628}
+  - component: {fileID: 1728195627}
+  - component: {fileID: 1728195626}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -15359,6 +15362,132 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2, z: 1}
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1728195626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728195621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd5c33f9310fa8c498120cb8bbc8a2fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
+  moveAction:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 2d203b41-9798-48f9-a3b3-ef057a28b68f
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: WASD
+      m_Id: 347fda8a-34e0-4632-9d3b-de6ced7890f9
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 4
+    - m_Name: up
+      m_Id: 01a3c333-925c-4b7f-bec1-bae4bed70855
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 90486a9a-3353-4ad1-a538-edb78a1b12b7
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: left
+      m_Id: 3a6a4d8d-2d01-4066-852e-90d4650d2d36
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: right
+      m_Id: b2c07916-0c72-4778-99a5-34e65581232d
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  hideAction:
+    m_Name: Hide
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0fc0f273-dac5-4bf4-a70a-37f44d895c79
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: a614954d-3c3a-4c80-a8c1-4517700bd2d7
+      m_Path: <Keyboard>/ctrl
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Hide
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  stepAction:
+    m_Name: Step
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: b734b0e8-7f44-4c72-9678-401e2977668a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: cf0e6894-2d64-4a27-8944-46d02e43b86a
+      m_Path: <Keyboard>/space
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Step
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+--- !u!114 &1728195627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728195621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909cf1ebb112bbc49bc3f9a74d0b2784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
+  moveSpeed: 3
+  rigidbody3d: {fileID: 1728195624}
+--- !u!114 &1728195628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728195621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d0dc994e6933d549926a4cca8d928d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
+  inputManager: {fileID: 1728195626}
+  playerMove: {fileID: 1728195627}
 --- !u!1 &1817537599
 GameObject:
   m_ObjectHideFlags: 0
