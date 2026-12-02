@@ -48,7 +48,7 @@ public class PlayerController : IState
 
         if (hideAction.WasPressedThisFrame())
         {
-
+            stateMachine.ChangeState<PlayerHideAction>();
             return;
         }
 
