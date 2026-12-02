@@ -14929,6 +14929,11 @@ MonoBehaviour:
   navMeshAgent: {fileID: 168639015}
   searchAngle: 90
   searchDistance: 5
+--- !u!4 &613592994 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8425270735341155842, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+  m_PrefabInstance: {fileID: 5508244209679441093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &728920585
 GameObject:
   m_ObjectHideFlags: 0
@@ -15382,6 +15387,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7731200639174572573, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
   m_PrefabInstance: {fileID: 5508244209679441093}
   m_PrefabAsset: {fileID: 0}
+--- !u!54 &1728195624 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 5112638937676296117, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+  m_PrefabInstance: {fileID: 5508244209679441093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1728195631 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4952028310088942914, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
@@ -15405,9 +15415,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 765acbb3ee61a8248bf7ac50540a3b17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHideStats
+  hideTransform: {fileID: 613592994}
   rayPoints: 50
   rayOriginYOffset: 0.5
-  wallDistance: 0.5
+  wallDistance: 2
+  rigidbody3d: {fileID: 1728195624}
 --- !u!1 &1817537599
 GameObject:
   m_ObjectHideFlags: 0
@@ -15466,6 +15478,10 @@ PrefabInstance:
       propertyPath: hideStats
       value: 
       objectReference: {fileID: 1728195632}
+    - target: {fileID: 2234514418122691561, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: transform
+      value: 
+      objectReference: {fileID: 613592994}
     - target: {fileID: 2234514418122691561, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
       propertyPath: stepActionStats
       value: 
@@ -15526,12 +15542,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9022938599622480077, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: hideAction.m_SingletonActionBindings.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022938599622480077, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: hideAction.m_SingletonActionBindings.Array.data[1].m_Id
+      value: f7dc3c2d-7e69-4f63-a56f-a5e754d75aa7
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022938599622480077, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: hideAction.m_SingletonActionBindings.Array.data[1].m_Path
+      value: <Keyboard>/c
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022938599622480077, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: hideAction.m_SingletonActionBindings.Array.data[1].m_Action
+      value: Hide
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2440322694496467814, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
-      insertIndex: 5
+      insertIndex: 4
       addedObject: {fileID: 1728195632}
   m_SourcePrefab: {fileID: 100100000, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
 --- !u!1001 &7801070279750251613
