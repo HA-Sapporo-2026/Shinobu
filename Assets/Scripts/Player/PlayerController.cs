@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] float coolTime = 2f;
 
-    [SerializeField] bool invincibilityFlag = true;
+    //[SerializeField] bool invincibilityFlag = true;
 
     [SerializeField] float stepTime = 0.5f;
 
