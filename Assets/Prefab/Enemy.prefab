@@ -334,7 +334,6 @@ GameObject:
   - component: {fileID: 2590773191000148834}
   - component: {fileID: 6807208283437997069}
   - component: {fileID: 1745936326480219341}
-  - component: {fileID: 4455031436617253825}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -389,10 +388,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca087335a2916c44bb5d7538836d4e57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWaypoint
-  waypoint:
-  - {x: 0, y: 0, z: 0}
-  - {x: 5, y: 0, z: 10}
-  - {x: 5, y: 0, z: 15}
   rigidbody3d: {fileID: 6807208283437997069}
   moveSpeed: 3
   searchAngle: 90
@@ -516,16 +511,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.9, z: 1}
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &4455031436617253825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8301092976875044394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d157bf21d8114246ba47944ca50955c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyRouteData
-  waypointParent: {fileID: 8738159392477016649}
