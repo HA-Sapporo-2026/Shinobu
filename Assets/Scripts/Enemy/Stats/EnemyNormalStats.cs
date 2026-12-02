@@ -1,7 +1,11 @@
 using UnityEngine;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class EnemyNormalStats : MonoBehaviour
 {
+    [SerializeField] Vector3[] waypoint;
+
     [SerializeField] Rigidbody rigidbody3d;
 
     [SerializeField] float moveSpeed;
@@ -11,6 +15,8 @@ public class EnemyNormalStats : MonoBehaviour
     [SerializeField] float searchDistance;
 
     [SerializeField] float rookTime;
+
+    public Vector3[] Waypoint => waypoint;
 
     public Transform Transform => transform;
 

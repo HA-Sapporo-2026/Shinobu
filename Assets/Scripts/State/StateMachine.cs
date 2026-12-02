@@ -47,4 +47,19 @@ public class StateMachine
         //　新しい状態の開始処理をを呼ぶ
         currentState?.Enter();
     }
+
+    public void ChangeState<TState>(IState state) where TState : EnemyRotation 
+    {
+        // 切り替えたい状態が登録されているかを確認する
+        IState newState = states.First(x => x.GetType() == typeof(TState));
+
+        // 現在の状態の終了処理を呼ぶ
+        currentState?.Exit();
+
+        // 新しい状態に切り替える
+        currentState = newState;
+
+        //　新しい状態の開始処理をを呼ぶ
+        currentState?.Enter();
+    }
 }

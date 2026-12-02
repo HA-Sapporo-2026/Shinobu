@@ -24,7 +24,7 @@ public class EnemyMove : IState
 
     int roundTrip = 1;
 
-    bool arrivalFlag = true;
+    bool arrivalFlag = false;
 
     float timer = 0;
 
@@ -48,16 +48,6 @@ public class EnemyMove : IState
     public void Enter()
     {
         startRotation = transform.rotation;
-
-        if(transform.position == waypoint[counter])
-        {
-            counter++;
-
-            if (counter >= waypoint.Length - 1 || counter <= 0)
-            {
-                roundTrip *= -1;
-            }
-        }
     }
 
     public void Exit()
