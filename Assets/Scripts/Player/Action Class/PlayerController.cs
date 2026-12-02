@@ -1,13 +1,19 @@
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : IState
 {
-    PlayerMove playerMove;
-    InputAction moveAction;
+    readonly PlayerMove playerMove;
 
-    InputAction hideAction;
+    readonly InputAction moveAction;
 
-    InputAction stepAction;
+    readonly InputAction hideAction;
+
+    readonly InputAction stepAction;
+
+    readonly float stepCoolTime;
+
+    float stepCoolTimer;
 
     public PlayerController(PlayerMove playerMove, InputAction moveAction, InputAction hideAction, InputAction stepAction)
     {
@@ -29,16 +35,23 @@ public class PlayerController : IState
 
     public void Update(StateMachine stateMachine)
     {
-        if (stepAction.WasPerformedThisFrame())
+        if (stepCoolTimer < stepCoolTime)
         {
+            stepCoolTimer += Time.deltaTime;
+        }
+        else if (stepAction.WasPerformedThisFrame())
+        {
+            stepCoolTimer = 0.0f;
+            stateMachine.ChangeState<PlayerStepAction>();
             return;
         }
 
         if (hideAction.WasPressedThisFrame())
         {
+
             return;
         }
 
-        playerMove.Move(moveAction);
+        playerMove.Move(moveAction.ReadValue<Vector2>());
     }
 }

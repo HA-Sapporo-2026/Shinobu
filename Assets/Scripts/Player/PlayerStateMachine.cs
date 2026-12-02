@@ -8,6 +8,8 @@ public class PlayerStateMachine : MonoBehaviour
 
     [SerializeField] PlayerMove playerMove;
 
+    [SerializeField] PlayerStepActionStats playerStepActionStats;
+
     void Start()
     {
         stateMachine = new StateMachine();

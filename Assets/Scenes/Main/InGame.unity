@@ -10012,6 +10012,18 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6242065005582743643, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242065005582743643, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242065005582743643, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242065005582743643, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -10050,6 +10062,10 @@ PrefabInstance:
     - target: {fileID: 6242065005582743643, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6242065005582743643, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6243011049429806907, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -14877,7 +14893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 392b10e61b6b20f4eb756a3ce55b626d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyViewing
-  rayCount: 30
+  rayCount: 50
   angle: 90
   distance: 5
   rayOriginYOffset: 0.5
@@ -15163,7 +15179,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60.000004
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -15189,8 +15205,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1184468314}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.27568254, y: 0, z: 0, w: 0.96124876}
-  m_LocalPosition: {x: 0, y: 5, z: -8}
+  m_LocalRotation: {x: 0.62087065, y: 0, z: 0, w: 0.783913}
+  m_LocalPosition: {x: 0, y: 17.3, z: -37.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15342,17 +15358,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 1
-    m_Value: 15
+    m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 1506559016}
+    TrackingTarget: {fileID: 1728195622}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 60.000004
+    FieldOfView: 60
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -15379,13 +15395,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1401922364}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.27568254, y: 0, z: 0, w: 0.96124876}
-  m_LocalPosition: {x: 0, y: 5, z: -8}
+  m_LocalRotation: {x: 0.62087065, y: 0, z: 0, w: 0.783913}
+  m_LocalPosition: {x: 0, y: 17.3, z: -37.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1401922368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15400,11 +15416,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 1
-    PositionDamping: {x: 1, y: 2, z: 1}
-    AngularDampingMode: 0
-    RotationDamping: {x: 100, y: 1, z: 1}
-    QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 5, z: -8}
+    PositionDamping: {x: 0.5, y: 1, z: 0.5}
+    AngularDampingMode: 1
+    RotationDamping: {x: 0, y: 1, z: 1}
+    QuaternionDamping: 20
+  FollowOffset: {x: 0, y: 17, z: 0}
 --- !u!114 &1401922369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15417,54 +15433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0, y: 0, z: 0}
---- !u!1 &1506559014
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1506559016}
-  - component: {fileID: 1506559015}
-  m_Layer: 0
-  m_Name: CameraTargetController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1506559015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1506559014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f41fb15d7318854d93f0b5737fd1358, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraTargetController
-  player: {fileID: 1728195622}
-  height: 5
-  rotationSmoothTime: 0.3
---- !u!4 &1506559016
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1506559014}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  LookAtOffset: {x: 0, y: 0, z: 4}
 --- !u!1 &1728195621
 GameObject:
   m_ObjectHideFlags: 0
@@ -15475,10 +15444,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1728195622}
   - component: {fileID: 1728195624}
-  - component: {fileID: 1728195625}
   - component: {fileID: 1728195628}
   - component: {fileID: 1728195627}
   - component: {fileID: 1728195626}
+  - component: {fileID: 1728195630}
+  - component: {fileID: 1728195629}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -15529,27 +15499,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
---- !u!65 &1728195625
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1728195621}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &1728195626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15660,9 +15609,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 909cf1ebb112bbc49bc3f9a74d0b2784, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  moveSpeed: 4
+  moveSpeed: 5
   rigidbody3d: {fileID: 1728195624}
-  rotationSpeed: 100
+  rotationSpeed: 5
 --- !u!114 &1728195628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15677,6 +15626,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   inputManager: {fileID: 1728195626}
   playerMove: {fileID: 1728195627}
+--- !u!65 &1728195629
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728195621}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 0.1, z: 0.5}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!136 &1728195630
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728195621}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.7
+  m_Height: 2.3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &1817537599
 GameObject:
   m_ObjectHideFlags: 0
@@ -15852,4 +15845,3 @@ SceneRoots:
   - {fileID: 7801070279750251613}
   - {fileID: 48038024}
   - {fileID: 1401922366}
-  - {fileID: 1506559016}
