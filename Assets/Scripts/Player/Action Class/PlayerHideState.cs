@@ -1,8 +1,7 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerHideAction : IState
+public class PlayerHideState : IState
 {
     readonly Transform transform;
 
@@ -20,7 +19,7 @@ public class PlayerHideAction : IState
 
     RaycastHit[] hits = new RaycastHit[10];
 
-    public PlayerHideAction(Transform transform, int rayPoints, float rayOriginYOffset, float wallDistance, InputAction hideAction
+    public PlayerHideState(Transform transform, int rayPoints, float rayOriginYOffset, float wallDistance, InputAction hideAction
         ,Rigidbody rigidbody3d)
     {
         this.transform = transform;
@@ -50,7 +49,7 @@ public class PlayerHideAction : IState
         if (!hideAction.IsPressed() || !hideFlag)
         {
             transform.gameObject.SetActive(true);
-            stateMachine.ChangeState<PlayerController>();
+            stateMachine.ChangeState<PlayerMoveState>();
             return;
         }
 

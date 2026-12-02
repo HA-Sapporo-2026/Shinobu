@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class PlayerStepAction : IState
+public class PlayerStepState : IState
 {
     readonly Transform transform;
 
@@ -31,7 +31,7 @@ public class PlayerStepAction : IState
     const int MaxRaycastHits = 10;
 
     
-    public PlayerStepAction(Transform transform, Rigidbody rigidbody3d, float stepDistance, float wallCollisionToleranceRange, float stepTime, PlayerAlterEgoManager playerAlterEgoManager, float alterEgoTime)
+    public PlayerStepState(Transform transform, Rigidbody rigidbody3d, float stepDistance, float wallCollisionToleranceRange, float stepTime, PlayerAlterEgoManager playerAlterEgoManager, float alterEgoTime)
     {
         this.rigidbody3d = rigidbody3d;
         this.transform = transform;
@@ -152,7 +152,7 @@ public class PlayerStepAction : IState
         {
             transform.position = stepPosition;
 
-            stateMachine.ChangeState<PlayerController>();
+            stateMachine.ChangeState<PlayerMoveState>();
         }
     }
 }

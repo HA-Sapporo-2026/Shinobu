@@ -6,7 +6,7 @@ public class PlayerStateMachine : MonoBehaviour
 
     [SerializeField] PlayerInputManager inputManager;
 
-    [SerializeField] PlayerMove playerMove;
+    [SerializeField] PlayerMoveStats playerMove;
 
     [SerializeField] PlayerStepActionStats stepActionStats;
 
@@ -16,11 +16,15 @@ public class PlayerStateMachine : MonoBehaviour
     {
         stateMachine = new StateMachine();
 
-        stateMachine.Register(new PlayerController(
-            playerMove,
-            inputManager.MoveAction, inputManager.HideAction, inputManager.StepAction));
+        stateMachine.Register(new PlayerMoveState(
+            inputManager.MoveAction, 
+            inputManager.HideAction, 
+            inputManager.StepAction,
+            playerMove.Rigidbody3d, 
+            playerMove.MoveSpped,
+            playerMove.RotationSpeed));
 
-        stateMachine.Register(new PlayerStepAction(
+        stateMachine.Register(new PlayerStepState(
             transform,
             stepActionStats.Rigidbody3d,
             stepActionStats.StepDistance,
@@ -29,7 +33,7 @@ public class PlayerStateMachine : MonoBehaviour
             stepActionStats.PlayerAlterEgoManager,
             stepActionStats.AlterEgoTime));
 
-        stateMachine.Register(new PlayerHideAction(
+        stateMachine.Register(new PlayerHideState(
             hideStats.HideTransform,
             hideStats.RayPoints,
             hideStats.RayOriginYOffset,
@@ -38,7 +42,7 @@ public class PlayerStateMachine : MonoBehaviour
             hideStats.Rigidbody3d
             ));
 
-        stateMachine.SetInitialState<PlayerController>();
+        stateMachine.SetInitialState<PlayerMoveState>();
     }
 
     // Update is called once per frame
