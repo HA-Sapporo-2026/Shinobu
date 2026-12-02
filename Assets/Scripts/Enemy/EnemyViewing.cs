@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class EnemyViewing : MonoBehaviour
@@ -38,8 +39,10 @@ public class EnemyViewing : MonoBehaviour
         RayEndPoints = new Vector3[count]; // 終点配列の初期化
     }
 
-    public HashSet<Collider> ColliderGet(float angle,float distance)
+    public bool TryGetPlayerInRange(float angle, float distance, out Collider player)
     {
+        player = null;
+
         this.angle = angle;
         this.distance = distance;
 
@@ -73,6 +76,7 @@ public class EnemyViewing : MonoBehaviour
 
                 if (hitCollider.name == "Player")
                 {
+                    player = hitCollider;
                     continue;
                 }
 
@@ -95,7 +99,7 @@ public class EnemyViewing : MonoBehaviour
             RayEndPoints[i] = endPosition;
         }
 
-        return hitColliders;
+        return hitColliders.FirstOrDefault(c => c.gameObject.name == "Player");
     }
 
 }
