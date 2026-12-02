@@ -13,31 +13,59 @@ public class EnemyStateMachine : MonoBehaviour
     [SerializeField] EnemyViewing enemyViewing;
 
 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         stateMachine = new StateMachine();
 
+        EnemyRouteData routeData = GetComponent<EnemyRouteData>();
+
+        // WayPointの座標を配列に保存
+        Vector3[] waypoint = routeData.GetWaypoints();
+
+        if (waypoint == null || waypoint.Length == 0)
+        {
+            Debug.LogError("WayPointが設定されていません。", this);
+            return;
+        }
+
         stateMachine.Register(new EnemyMove(
-            enemyNormalStats.Transform,  enemyNormalStats.Waypoint,
-            enemyNormalStats.Rigidbody3d,enemyNormalStats.MoveSpeed,
+            enemyNormalStats.Transform,
+            waypoint,
+            enemyNormalStats.Rigidbody3d,
+            enemyNormalStats.MoveSpeed,
             enemyViewing,
-            enemyNormalStats.SearchAngle,enemyNormalStats.SearchDistance,
-            enemyNormalStats.RookTime));
+            enemyNormalStats.SearchAngle,
+            enemyNormalStats.SearchDistance,
+            enemyNormalStats.RookTime
+        ));
 
         stateMachine.Register(new EnemyChase(
             enemyChaseStats.NavMeshAgent,
-            enemyChaseStats.Target, 
+            gameObject,
             enemyViewing,
-            enemyChaseStats.SearchAngle, enemyChaseStats.SearchDistance));
+            enemyChaseStats.SearchAngle,
+            enemyChaseStats.SearchDistance
+        ));
 
         stateMachine.Register(new EnemyLoss(
-            enemyNormalStats.Waypoint[0],
-            enemyLossStats.NavMeshAgent, 
-            enemyViewing,transform,
-            enemyLossStats.SearchAngle,enemyLossStats.SearchDistance));
+            waypoint[0],
+            enemyLossStats.NavMeshAgent,
+            enemyViewing,
+            transform,
+            enemyLossStats.SearchAngle,
+            enemyLossStats.SearchDistance
+        ));
 
         stateMachine.SetInitialState<EnemyMove>();
+
+        // WayPointの親オブジェクトを削除
+        if (routeData.WaypointParent != null)
+        {
+            Destroy(routeData.WaypointParent.gameObject);
+        }
     }
 
     // Update is called once per frame
