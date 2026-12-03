@@ -47,12 +47,8 @@ public class EnemyLoss : IState
         {
             navMeshAgent.destination = position;
         }
-
-        collider = enemyViewing.ColliderGet(searchAngle, searchDistance);
-
-        Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");
-
-        if (playerCollider != null)
+        
+        if (enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
         {
             stateMachine.ChangeState<EnemyChase>();
         }

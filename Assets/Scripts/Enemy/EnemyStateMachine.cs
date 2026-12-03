@@ -12,11 +12,25 @@ public class EnemyStateMachine : MonoBehaviour
 
     [SerializeField] EnemyViewing enemyViewing;
 
+    EnemyManager enemyManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         stateMachine = new StateMachine();
+
+        enemyManager = FindFirstObjectByType<EnemyManager>();
+
+        EnemyRouteData routeData = GetComponent<EnemyRouteData>();
+
+        // WayPointの座標を配列に保存
+        Vector3[] waypoint = routeData.GetWaypoints();
+
+        if (waypoint == null || waypoint.Length == 0)
+        {
+            Debug.LogError("WayPointが設定されていません。", this);
+            return;
+        }
 
         stateMachine.Register(new EnemyMove(
             enemyNormalStats.Transform,  enemyNormalStats.Waypoint,
@@ -27,7 +41,7 @@ public class EnemyStateMachine : MonoBehaviour
 
         stateMachine.Register(new EnemyChase(
             enemyChaseStats.NavMeshAgent,
-            enemyChaseStats.Target, 
+            enemyManager.Target,
             enemyViewing,
             enemyChaseStats.SearchAngle, enemyChaseStats.SearchDistance));
 

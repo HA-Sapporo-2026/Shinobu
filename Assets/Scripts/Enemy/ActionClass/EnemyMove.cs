@@ -57,11 +57,7 @@ public class EnemyMove : IState
 
     public void Update(StateMachine stateMachine)
     {
-        collider = enemyViewing.ColliderGet(searchAngle, searchDistance);
-        // ƒvƒŒƒCƒ„[‚Ì”»’è
-        Collider playerCollider =
-            collider?.FirstOrDefault(c => c.gameObject.name == "Player");
-        if (playerCollider != null)
+        if (enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
         {
             stateMachine.ChangeState<EnemyChase>();
         }
