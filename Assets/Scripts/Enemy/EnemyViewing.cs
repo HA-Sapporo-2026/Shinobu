@@ -102,4 +102,51 @@ public class EnemyViewing : MonoBehaviour
         return hitColliders.FirstOrDefault(c => c.gameObject.name == "Player");
     }
 
+    public HashSet<Collider> ColliderGet(float angle, float distance)
+    {
+        this.angle = angle;
+        this.distance = distance;
+
+        hitColliders.Clear();
+        Vector3 origin = transform.position + Vector3.up * rayOriginYOffset;
+
+        for (int i = 0; i < RayEndPoints.Length; i++)
+        {
+            float rayAngle = Mathf.Lerp(-angle / 2f, angle / 2f, i / (float)(RayEndPoints.Length - 1));
+            Vector3 direction = Quaternion.AngleAxis(rayAngle, Vector3.up) * transform.forward;
+
+            int hitCount = Physics.RaycastNonAlloc(origin, direction, hits, distance);
+            float nearestHitDistance = float.PositiveInfinity;
+            Vector3 endPosition = origin + direction * distance;
+            Collider nearestBlocker = null;
+
+            for (int j = 0; j < hitCount; j++)
+            {
+                RaycastHit hit = hits[j];
+                Collider hitCollider = hit.collider;
+                if (hitCollider.transform == transform || hitCollider.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                nearestBlocker = hitCollider;
+
+                if (hit.distance < nearestHitDistance)
+                {
+                    nearestHitDistance = hit.distance;
+                    endPosition = hit.point;
+                }
+            }
+
+            if (nearestBlocker != null)
+            {
+                hitColliders.Add(nearestBlocker);
+            }
+
+            RayEndPoints[i] = endPosition;
+        }
+
+        return hitColliders;
+    }
+
 }
