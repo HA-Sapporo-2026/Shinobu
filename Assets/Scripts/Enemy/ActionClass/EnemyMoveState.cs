@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class EnemyMove : IState
+public class EnemyMoveState : IState
 {
     readonly Transform transform;
 
@@ -24,7 +24,7 @@ public class EnemyMove : IState
 
     int roundTrip = 1;
 
-    bool arrivalFlag = false;
+    bool arrivalFlag = true;
 
     float timer = 0;
 
@@ -32,8 +32,8 @@ public class EnemyMove : IState
 
     HashSet<Collider> collider;
 
-    public EnemyMove(Transform transform,Vector3[] waypoint, Rigidbody rigidbody3d,float moveSpeed,
-         EnemyViewing enemyViewing,float searchAngle, float searchDistance,float time)
+    public EnemyMoveState(Transform transform, Vector3[] waypoint, Rigidbody rigidbody3d, float moveSpeed,
+         EnemyViewing enemyViewing, float searchAngle, float searchDistance, float time)
     {
         this.transform = transform;
         this.waypoint = waypoint;
@@ -48,6 +48,16 @@ public class EnemyMove : IState
     public void Enter()
     {
         startRotation = transform.rotation;
+
+        if (transform.position == waypoint[counter])
+        {
+            counter++;
+
+            if (counter >= waypoint.Length - 1 || counter <= 0)
+            {
+                roundTrip *= -1;
+            }
+        }
     }
 
     public void Exit()
@@ -89,10 +99,10 @@ public class EnemyMove : IState
 
         rigidbody3d.rotation = Quaternion.LookRotation((target - position).normalized);
 
-        rigidbody3d.linearVelocity = 
+        rigidbody3d.linearVelocity =
             (waypoint[counter] - transform.position).normalized * moveSpeed;
 
-        if (Mathf.Abs(transform.position.magnitude - waypoint[counter].magnitude) < 0.04f 
+        if (Mathf.Abs(transform.position.magnitude - waypoint[counter].magnitude) < 0.04f
             && arrivalFlag)
         {
             counter += roundTrip;

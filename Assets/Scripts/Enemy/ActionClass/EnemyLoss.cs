@@ -59,7 +59,7 @@ public class EnemyLoss : IState
 
         if (Mathf.Abs(transform.position.magnitude - position.magnitude) < 0.5f)
         {
-            stateMachine.ChangeState<EnemyMove>();
+            stateMachine.ChangeState<EnemyMoveState>();
         }
     }
 }
