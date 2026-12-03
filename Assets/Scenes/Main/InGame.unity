@@ -15479,6 +15479,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1728195632}
     - target: {fileID: 2234514418122691561, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: stepStats
+      value: 
+      objectReference: {fileID: 1728195631}
+    - target: {fileID: 2234514418122691561, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
       propertyPath: transform
       value: 
       objectReference: {fileID: 613592994}
@@ -15493,6 +15497,10 @@ PrefabInstance:
     - target: {fileID: 2440322694496467814, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952028310088942914, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: stepCoolTime
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4952028310088942914, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
       propertyPath: stepDistance
