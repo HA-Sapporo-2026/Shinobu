@@ -13,15 +13,15 @@ public class EnemyChase : IState
 
     readonly float searchAngle;
 
+    readonly GameObject traget;
+
     readonly float searchDistance;
 
-    HashSet<Collider> collider;
-
-    public EnemyChase(NavMeshAgent navMeshAgent,GameObject target, EnemyViewing enemyViewing,
+    public EnemyChase(NavMeshAgent navMeshAgent,GameObject traget, EnemyViewing enemyViewing,
         float searchAngle, float searchDistance)
     {
         this.navMeshAgent = navMeshAgent;
-        this.target = target;
+        this.traget = traget;
         this.enemyViewing = enemyViewing;
         this.searchAngle = searchAngle;
         this.searchDistance = searchDistance;
