@@ -14,13 +14,15 @@ public class EnemyStateMachine : MonoBehaviour
 
     [SerializeField] EnemyViewing enemyViewing;
 
-
+    EnemyManager enemyManager;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         stateMachine = new StateMachine();
+
+        enemyManager = FindFirstObjectByType<EnemyManager>();
 
         EnemyRouteData routeData = GetComponent<EnemyRouteData>();
 
@@ -46,7 +48,7 @@ public class EnemyStateMachine : MonoBehaviour
 
         stateMachine.Register(new EnemyChase(
             enemyChaseStats.NavMeshAgent,
-            gameObject,
+            enemyManager.Traget,
             enemyViewing,
             enemyChaseStats.SearchAngle,
             enemyChaseStats.SearchDistance

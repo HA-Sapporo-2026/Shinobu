@@ -39,16 +39,12 @@ public class EnemyChase : IState
 
     public void Update(StateMachine stateMachine)
     {
-        collider = enemyViewing.ColliderGet(searchAngle,searchDistance);
-
-        Collider playerCollider = collider?.FirstOrDefault(c => c.gameObject.name == "Player");
-
-        if (target != null && playerCollider != null)
+        if (target != null && enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
         {
-            navMeshAgent.destination = playerCollider.gameObject.transform.position;
+            navMeshAgent.destination = target.gameObject.transform.position;
         }
 
-        if (playerCollider == null)
+        if (!enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
         {
             stateMachine.ChangeState<EnemyLoss>();
         }
