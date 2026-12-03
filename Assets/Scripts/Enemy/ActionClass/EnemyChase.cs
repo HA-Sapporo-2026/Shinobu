@@ -17,7 +17,7 @@ public class EnemyChase : IState
 
     HashSet<Collider> collider;
 
-    public EnemyChase(NavMeshAgent navMeshAgent,GameObject target, EnemyViewing enemyViewing,
+    public EnemyChase(NavMeshAgent navMeshAgent,GameObject traget, EnemyViewing enemyViewing,
         float searchAngle, float searchDistance)
     {
         this.navMeshAgent = navMeshAgent;
