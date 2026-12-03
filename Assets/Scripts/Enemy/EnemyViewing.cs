@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class EnemyViewing : MonoBehaviour
@@ -31,12 +32,9 @@ public class EnemyViewing : MonoBehaviour
     // 検知したCollider
     HashSet<Collider> hitColliders = new HashSet<Collider>();
 
-<<<<<<< HEAD
-=======
     // RaycastNonAlloc用の配列
     RaycastHit[] hits = new RaycastHit[10];
 
->>>>>>> feature/enemy-to-chase-v2
     private void Awake()
     {
         int count = Mathf.Max(2, rayCount);
@@ -44,11 +42,7 @@ public class EnemyViewing : MonoBehaviour
         RayEndPoints = new Vector3[count];
     }
 
-<<<<<<< HEAD
-    public HashSet<Collider> ColliderGet(float angle,float distance)
-=======
     public bool TryGetPlayerInRange(float angle, float distance)
->>>>>>> feature/enemy-to-chase-v2
     {
         this.angle = angle;
         this.distance = distance;
@@ -60,38 +54,42 @@ public class EnemyViewing : MonoBehaviour
 
         int pointCount = RayEndPoints.Length;
 
+        bool isFullCircle = Mathf.Approximately(angle, 360f);
+
         for (int i = 0; i < pointCount; i++)
         {
             float rayAngle;
 
-            if (Mathf.Approximately(angle, 360f))
+            if (isFullCircle)
             {
-                rayAngle = -180f + (360f / pointCount) * i;
+                // 360度の場合は円周上に均等配置
+                rayAngle = -180f
+                    + (360f / pointCount) * i;
             }
             else
             {
-                rayAngle = -angle / 2f + (angle / (pointCount - 1)) * i;
+                // 360度未満の場合は両端を含めて配置
+                rayAngle = -angle / 2f
+                    + (angle / (pointCount - 1)) * i;
             }
 
             // 敵の正面を基準にRayを回転
-            Vector3 direction = Quaternion.AngleAxis(rayAngle, Vector3.up) * transform.forward;
+            Vector3 direction =
+                Quaternion.AngleAxis(rayAngle, Vector3.up)
+                * transform.forward;
 
-<<<<<<< HEAD
-            // 指定距離内でRayに当たったColliderをすべて取得する
-            RaycastHit[] hits = Physics.RaycastAll(origin, direction, distance);
-            float nearestHitDistance = float.PositiveInfinity;
-            Vector3 endPosition = origin + direction * distance;
-            Collider nearestBlocker = null; // 最も近い障害物
-
-            // すべてのヒットから最も近いものを見つける
-            foreach (RaycastHit hit in hits)
-            {
-=======
-            int hitCount = Physics.RaycastNonAlloc(origin,direction,hits,distance);
+            // Rayを飛ばしてColliderを取得
+            int hitCount = Physics.RaycastNonAlloc(
+                origin,
+                direction,
+                hits,
+                distance
+            );
 
             float nearestHitDistance = float.PositiveInfinity;
 
-            Vector3 endPosition = origin + direction * distance;
+            Vector3 endPosition =
+                origin + direction * distance;
 
             Collider nearestBlocker = null;
 
@@ -100,7 +98,6 @@ public class EnemyViewing : MonoBehaviour
             {
                 RaycastHit hit = hits[j];
 
->>>>>>> feature/enemy-to-chase-v2
                 Collider hitCollider = hit.collider;
 
                 // 自分自身や子オブジェクトのColliderを除外
@@ -113,11 +110,8 @@ public class EnemyViewing : MonoBehaviour
                 // Playerに当たった場合は検知対象に追加
                 if (hitCollider.gameObject.name == "Player")
                 {
-<<<<<<< HEAD
-=======
                     hitColliders.Add(hitCollider);
 
->>>>>>> feature/enemy-to-chase-v2
                     continue;
                 }
 
@@ -125,7 +119,7 @@ public class EnemyViewing : MonoBehaviour
                 if (hit.distance < nearestHitDistance)
                 {
                     nearestHitDistance = hit.distance;
-                    
+
                     endPosition = hit.point;
 
                     nearestBlocker = hitCollider;
@@ -142,13 +136,9 @@ public class EnemyViewing : MonoBehaviour
             RayEndPoints[i] = endPosition;
         }
 
-<<<<<<< HEAD
-        return hitColliders;
-=======
         // Playerを検知しているか
         return hitColliders.Any(
             c => c.gameObject.name == "Player"
         );
->>>>>>> feature/enemy-to-chase-v2
     }
 }
