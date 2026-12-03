@@ -119,6 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+<<<<<<< HEAD
 --- !u!1001 &48038024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15663,3 +15664,9 @@ SceneRoots:
   - {fileID: 7801070279750251613}
   - {fileID: 48038024}
   - {fileID: 1401922366}
+=======
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots: []
+>>>>>>> a332f59d4c4423e08ee237c17f5b870b98d4e72f
