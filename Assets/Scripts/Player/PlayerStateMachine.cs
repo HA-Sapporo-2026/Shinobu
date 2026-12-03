@@ -8,7 +8,7 @@ public class PlayerStateMachine : MonoBehaviour
 
     [SerializeField] PlayerMoveStats playerMove;
 
-    [SerializeField] PlayerStepActionStats stepActionStats;
+    [SerializeField] PlayerStepActionStats stepStats;
 
     [SerializeField] PlayerHideStats hideStats;
 
@@ -22,16 +22,17 @@ public class PlayerStateMachine : MonoBehaviour
             inputManager.StepAction,
             playerMove.Rigidbody3d, 
             playerMove.MoveSpped,
-            playerMove.RotationSpeed));
+            playerMove.RotationSpeed,
+            stepStats.StepCoolTime));
 
         stateMachine.Register(new PlayerStepState(
             transform,
-            stepActionStats.Rigidbody3d,
-            stepActionStats.StepDistance,
-            stepActionStats.WallCollisionToleranceRange,
-            stepActionStats.StepTime,
-            stepActionStats.PlayerAlterEgoManager,
-            stepActionStats.AlterEgoTime));
+            stepStats.Rigidbody3d,
+            stepStats.StepDistance,
+            stepStats.WallCollisionToleranceRange,
+            stepStats.StepTime,
+            stepStats.PlayerAlterEgoManager,
+            stepStats.AlterEgoTime));
 
         stateMachine.Register(new PlayerHideState(
             hideStats.HideTransform,

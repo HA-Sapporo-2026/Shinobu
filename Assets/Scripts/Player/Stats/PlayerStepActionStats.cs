@@ -4,6 +4,8 @@ public class PlayerStepActionStats : MonoBehaviour
 {
     [SerializeField] Rigidbody rigidbody3d;
 
+    [SerializeField] float stepCoolTime;
+
     [SerializeField] float stepDistance;
 
     [SerializeField] float wallCollisionToleranceRange = 0.5f;
@@ -12,7 +14,7 @@ public class PlayerStepActionStats : MonoBehaviour
 
     [SerializeField] PlayerAlterEgoManager playerAlterEgoManager;
 
-    [SerializeField] float alterEgoTime;
+    [SerializeField] float alterEgoTime; 
 
     public Rigidbody Rigidbody3d => rigidbody3d;
 
@@ -21,6 +23,8 @@ public class PlayerStepActionStats : MonoBehaviour
     public float WallCollisionToleranceRange => wallCollisionToleranceRange;
 
     public float StepTime => stepTime;
+
+    public float StepCoolTime => stepCoolTime;
 
     public PlayerAlterEgoManager PlayerAlterEgoManager => playerAlterEgoManager;
 

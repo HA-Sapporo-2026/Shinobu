@@ -21,7 +21,7 @@ public class PlayerMoveState : IState
 
     public PlayerMoveState(
         InputAction moveAction, InputAction hideAction, InputAction stepAction,
-        Rigidbody rigidbody3d, float moveSpeed, float rotationSpeed)
+        Rigidbody rigidbody3d, float moveSpeed, float rotationSpeed, float stepCoolTime)
     {
         this.moveAction = moveAction;
         this.hideAction = hideAction;
@@ -29,6 +29,9 @@ public class PlayerMoveState : IState
         this.moveSpeed = moveSpeed;
         this.rotationSpeed = rotationSpeed;
         this.rigidbody3d = rigidbody3d;
+        this.stepCoolTime = stepCoolTime;
+
+        stepCoolTimer = stepCoolTime;
     }
 
     public void Enter()
