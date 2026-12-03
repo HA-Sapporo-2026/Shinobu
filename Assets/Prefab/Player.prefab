@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2234514418122691561}
   - component: {fileID: 4952028310088942914}
   - component: {fileID: 7091367689201318312}
+  - component: {fileID: 6031105509062601017}
   - component: {fileID: 9022938599622480077}
   - component: {fileID: 5112638937676296117}
   - component: {fileID: 7108099879669331307}
@@ -53,7 +54,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine
   inputManager: {fileID: 9022938599622480077}
   playerMove: {fileID: 7091367689201318312}
-  playerStepActionStats: {fileID: 0}
+  stepStats: {fileID: 4952028310088942914}
+  hideStats: {fileID: 6031105509062601017}
 --- !u!114 &4952028310088942914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,6 +69,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStepActionStats
   rigidbody3d: {fileID: 5112638937676296117}
+  stepCoolTime: 0
   stepDistance: 0
   wallCollisionToleranceRange: 0.5
   stepTime: 0.7
@@ -87,6 +90,23 @@ MonoBehaviour:
   moveSpeed: 5
   rigidbody3d: {fileID: 5112638937676296117}
   rotationSpeed: 5
+--- !u!114 &6031105509062601017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2440322694496467814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 765acbb3ee61a8248bf7ac50540a3b17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHideStats
+  hideTransform: {fileID: 8425270735341155842}
+  rayPoints: 10
+  rayOriginYOffset: 0.5
+  wallDistance: 2
+  rigidbody3d: {fileID: 5112638937676296117}
 --- !u!114 &9022938599622480077
 MonoBehaviour:
   m_ObjectHideFlags: 0

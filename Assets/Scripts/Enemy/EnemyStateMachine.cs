@@ -26,6 +26,9 @@ public class EnemyStateMachine : MonoBehaviour
         // WayPointの座標を配列に保存
         Vector3[] waypoint = routeData.GetWaypoints();
 
+        // WayPointのGameObjectを削除
+        routeData.DeleteWaypoints();
+
         if (waypoint == null || waypoint.Length == 0)
         {
             Debug.LogError("WayPointが設定されていません。", this);
@@ -33,10 +36,13 @@ public class EnemyStateMachine : MonoBehaviour
         }
 
         stateMachine.Register(new EnemyMove(
-            enemyNormalStats.Transform,  enemyNormalStats.Waypoint,
-            enemyNormalStats.Rigidbody3d,enemyNormalStats.MoveSpeed,
+            enemyNormalStats.Transform,
+            waypoint,
+            enemyNormalStats.Rigidbody3d,
+            enemyNormalStats.MoveSpeed,
             enemyViewing,
-            enemyNormalStats.SearchAngle,enemyNormalStats.SearchDistance,
+            enemyNormalStats.SearchAngle,
+            enemyNormalStats.SearchDistance,
             enemyNormalStats.RookTime));
 
         stateMachine.Register(new EnemyChase(
@@ -46,12 +52,14 @@ public class EnemyStateMachine : MonoBehaviour
             enemyChaseStats.SearchAngle, enemyChaseStats.SearchDistance));
 
         stateMachine.Register(new EnemyLoss(
-            enemyNormalStats.Waypoint[0],
+            waypoint[0],
             enemyLossStats.NavMeshAgent, 
             enemyViewing,transform,
             enemyLossStats.SearchAngle,enemyLossStats.SearchDistance));
 
         stateMachine.SetInitialState<EnemyMove>();
+
+        
     }
 
     // Update is called once per frame

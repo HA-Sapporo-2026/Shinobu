@@ -23,4 +23,13 @@ public class EnemyRouteData : MonoBehaviour
     {
         waypointParent = parent;
     }
+
+    public void DeleteWaypoints()
+    {
+        if (waypointParent != null)
+        {
+            Destroy(waypointParent.gameObject);
+            waypointParent = null;
+        }
+    }
 }
