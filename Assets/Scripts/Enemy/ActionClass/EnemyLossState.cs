@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyLoss : IState
+public class EnemyLossState : IState
 {
     readonly Vector3 position;
 
@@ -20,7 +20,7 @@ public class EnemyLoss : IState
     HashSet<Collider> collider;
 
 
-    public EnemyLoss(Vector3 position,NavMeshAgent navMeshAgent,EnemyViewing enemyViewing,
+    public EnemyLossState(Vector3 position,NavMeshAgent navMeshAgent,EnemyViewing enemyViewing,
         Transform transform, float searchAngle, float searchDistance)
     {
         this.position = position;
@@ -54,7 +54,7 @@ public class EnemyLoss : IState
 
         if (playerCollider != null)
         {
-            stateMachine.ChangeState<EnemyChase>();
+            stateMachine.ChangeState<EnemyChaseState>();
         }
 
         if (Mathf.Abs(transform.position.magnitude - position.magnitude) < 0.5f)

@@ -73,7 +73,7 @@ public class EnemyMoveState : IState
             collider?.FirstOrDefault(c => c.gameObject.name == "Player");
         if (playerCollider != null)
         {
-            stateMachine.ChangeState<EnemyChase>();
+            stateMachine.ChangeState<EnemyChaseState>();
         }
 
         Vector3 position = transform.position;

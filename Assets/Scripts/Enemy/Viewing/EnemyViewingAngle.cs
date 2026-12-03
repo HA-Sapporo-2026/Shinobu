@@ -40,7 +40,6 @@ public class EnemyViewingAngle : MonoBehaviour
         GetComponent<MeshFilter>().mesh = mesh;
     }
 
-    // EnemyViewingのUpdate()でレイが更新された「後」にメッシュを構築するためLateUpdateを使用
     private void LateUpdate()
     {
         if (enemyViewing == null || enemyViewing.RayEndPoints == null)
@@ -55,14 +54,15 @@ public class EnemyViewingAngle : MonoBehaviour
             return;
         }
 
-        int segments = pointCount - 1;
+        bool isLoop = Vector3.Distance(endPoints[0], endPoints[pointCount - 1]) < 0.001f;
 
-        // 配列サイズが未初期化または変更された場合のみ確保（GC発生防止）
+        int segments = pointCount;
+
         if (vertices == null || vertices.Length != pointCount + 1)
         {
-            vertices  = new Vector3[pointCount + 1];
+            vertices = new Vector3[pointCount + 1];
             triangles = new int[segments * 3];
-            colors    = new Color[pointCount + 1];
+            colors = new Color[pointCount + 1];
 
             for (int i = 0; i < colors.Length; i++)
             {
@@ -72,22 +72,27 @@ public class EnemyViewingAngle : MonoBehaviour
             for (int i = 0; i < segments; i++)
             {
                 int triIndex = i * 3;
-                triangles[triIndex] = 0;         // 中心点
-                triangles[triIndex + 1] = i + 1; // 現在のレイの終点
-                triangles[triIndex + 2] = i + 2; // 次のレイの終点
+                triangles[triIndex] = 0;                 // 中心点
+                triangles[triIndex + 1] = i + 1;         // 現在のレイの終点
+                if (i == segments - 1)
+                {
+                    triangles[triIndex + 2] = 1;
+                }
+                else
+                {
+                    triangles[triIndex + 2] = i + 2;
+                }
             }
         }
 
-        // 0番目は中心点（EnemyViewingの原点と一致させる）
         vertices[0] = transform.InverseTransformPoint(enemyViewing.transform.position);
 
-        // 1. EnemyViewingが計算した各レイの終点（ワールド座標）をローカル座標に変換して頂点にする
         for (int i = 0; i < pointCount; i++)
         {
             vertices[i + 1] = transform.InverseTransformPoint(endPoints[i]);
         }
 
-        // 2. メッシュにデータを適用
+        // メッシュにデータを適用
         mesh.Clear();
         mesh.vertices = vertices;
         mesh.triangles = triangles;
