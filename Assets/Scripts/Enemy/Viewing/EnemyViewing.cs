@@ -50,18 +50,19 @@ public class EnemyViewing : MonoBehaviour
         for (int i = 0; i < RayEndPoints.Length; i++)
         {
             // 正面を中心に、扇の左端から右端まで均等にRayを配置する
-            float rayAngle = -angle / 2f + (angle / RayEndPoints.Length) * i;
+            float rayAngle = Mathf.Lerp(-angle / 2f, angle / 2f, i / (float)(RayEndPoints.Length - 1));
             Vector3 direction = Quaternion.AngleAxis(rayAngle, Vector3.up) * transform.forward;
 
-            // 指定距離内でRayに当たったColliderをすべて取得する
+            // 指定距離内でRayに当たったColliderを配列の数だけ取得する
             int hitCount = Physics.RaycastNonAlloc(origin, direction, hits, distance);
             float nearestHitDistance = float.PositiveInfinity;
             Vector3 endPosition = origin + direction * distance;
-            Collider nearestBlocker = null; // 最も近い障害物
+            Collider nearestBlocker = null; // 最も近い障害
 
             // すべてのヒットから最も近いものを見つける
-            for (int j = 0:j < hitCount; j++)
+            for (int j = 0; j < hitCount; j++)
             {
+                RaycastHit hit = hits[j];
                 Collider hitCollider = hit.collider;
                 // 自分自身や子オブジェクトのColliderは検知対象から除外する
                 if (hitCollider.transform == transform || hitCollider.transform.IsChildOf(transform))
@@ -73,6 +74,7 @@ public class EnemyViewing : MonoBehaviour
 
                 if (hitCollider.name == "Player")
                 {
+                    player = hitCollider;
                     continue;
                 }
 
@@ -94,7 +96,7 @@ public class EnemyViewing : MonoBehaviour
             // 計算した終点を配列に保存
             RayEndPoints[i] = endPosition;
         }
-       
+
         return hitColliders;
     }
 
