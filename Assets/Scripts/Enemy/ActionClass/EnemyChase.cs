@@ -5,7 +5,7 @@ using System.Linq;
 
 public class EnemyChase : IState
 {
-    readonly GameObject traget;
+    readonly GameObject target;
 
     readonly NavMeshAgent navMeshAgent;
 
@@ -16,11 +16,11 @@ public class EnemyChase : IState
     readonly float searchDistance;
 
 
-    public EnemyChase(NavMeshAgent navMeshAgent,GameObject traget, EnemyViewing enemyViewing,
+    public EnemyChase(NavMeshAgent navMeshAgent,GameObject target, EnemyViewing enemyViewing,
         float searchAngle, float searchDistance)
     {
         this.navMeshAgent = navMeshAgent;
-        this.traget = traget;
+        this.target = target;
         this.enemyViewing = enemyViewing;
         this.searchAngle = searchAngle;
         this.searchDistance = searchDistance;
@@ -38,9 +38,9 @@ public class EnemyChase : IState
 
     public void Update(StateMachine stateMachine)
     {
-        if (traget != null && enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
+        if (target != null && enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
         {
-            navMeshAgent.destination = traget.gameObject.transform.position;
+            navMeshAgent.destination = target.gameObject.transform.position;
         }
 
         if (!enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))

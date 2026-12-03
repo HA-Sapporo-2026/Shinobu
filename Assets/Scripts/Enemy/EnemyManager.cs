@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyManager : SingletonMonoBehaviour<EnemyManager>
 {
-    [SerializeField] GameObject traget;
+    [SerializeField] GameObject target;
 
-    public GameObject Traget => traget;
+    public GameObject Target => target;
 }

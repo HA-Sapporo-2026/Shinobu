@@ -43,7 +43,7 @@ public class EnemyStateMachine : MonoBehaviour
 
         stateMachine.Register(new EnemyChase(
             enemyChaseStats.NavMeshAgent,
-            enemyManager.Traget,
+            enemyManager.Target,
             enemyViewing,
             enemyChaseStats.SearchAngle, enemyChaseStats.SearchDistance));
 

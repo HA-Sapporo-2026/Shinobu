@@ -137,8 +137,6 @@ public class EnemyViewing : MonoBehaviour
         }
 
         // Playerを検知しているか
-        return hitColliders.Any(
-            c => c.gameObject.name == "Player"
-        );
+        return hitColliders.Any(c => c.gameObject.name == "Player");
     }
 }
