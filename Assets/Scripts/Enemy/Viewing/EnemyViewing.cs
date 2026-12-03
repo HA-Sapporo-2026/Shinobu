@@ -60,7 +60,7 @@ public class EnemyViewing : MonoBehaviour
             Collider nearestBlocker = null; // 最も近い障害物
 
             // すべてのヒットから最も近いものを見つける
-            foreach (RaycastHit hit in hits)
+            for (int j = 0:j < hitCount; j++)
             {
                 Collider hitCollider = hit.collider;
                 // 自分自身や子オブジェクトのColliderは検知対象から除外する
@@ -80,7 +80,7 @@ public class EnemyViewing : MonoBehaviour
                 if (hit.distance < nearestHitDistance)
                 {
                     nearestHitDistance = hit.distance;
-                    
+
                     endPosition = hit.point;
                 }
             }
