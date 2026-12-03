@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class EnemyViewing : MonoBehaviour
 {
-    // 扇状に飛ばすRayの本数。終点を使ったメッシュ生成のため2本以上にする
+    // 扇状に飛ばすRayの本数
     [SerializeField, Min(2)] int rayCount = 30;
 
     // 敵の正面を中心としたRayの広がり角度
@@ -11,6 +12,9 @@ public class EnemyViewing : MonoBehaviour
 
     // Rayの最大距離
     [SerializeField] float distance = 5f;
+
+    // Ray発射位置のY軸オフセット
+    [SerializeField] float rayOriginYOffset = 0.5f;
 
     // 扇形メッシュの色
     [SerializeField] Color color = Color.red;
@@ -22,71 +26,117 @@ public class EnemyViewing : MonoBehaviour
     public float Distance => distance;
     public int RayCount => rayCount;
 
-    // 各レイの終点（ワールド座標）を外部（FanMeshGenerator）から参照できるように公開
+    // 各レイの終点（ワールド座標）
     public Vector3[] RayEndPoints { get; private set; }
 
-    // 前フレームと現在フレームのヒット対象を比較し、同じColliderへのログ連続出力を防ぐ
-    HashSet<Collider> previousHitColliders = new HashSet<Collider>();
-    HashSet<Collider> currentHitColliders = new HashSet<Collider>();
+    // 検知したCollider
+    HashSet<Collider> hitColliders = new HashSet<Collider>();
+
+    // RaycastNonAlloc用の配列
+    RaycastHit[] hits = new RaycastHit[10];
 
     private void Awake()
     {
         int count = Mathf.Max(2, rayCount);
-        RayEndPoints = new Vector3[count]; // 終点配列の初期化
+
+        RayEndPoints = new Vector3[count];
     }
 
-    void Update()
+    public bool TryGetPlayerInRange(float angle, float distance)
     {
-        Vector3 origin = transform.position;
-        for (int i = 0; i < RayEndPoints.Length; i++)
+        this.angle = angle;
+        this.distance = distance;
+
+        hitColliders.Clear();
+
+        Vector3 origin =
+            transform.position + Vector3.up * rayOriginYOffset;
+
+        int pointCount = RayEndPoints.Length;
+
+        bool isFullCircle = Mathf.Approximately(angle, 360f);
+
+        for (int i = 0; i < pointCount; i++)
         {
-            // 正面を中心に、扇の左端から右端まで均等にRayを配置する
-            float rayAngle = Mathf.Lerp(-angle / 2f, angle / 2f, i / (float)(RayEndPoints.Length - 1));
-            Vector3 direction = Quaternion.AngleAxis(rayAngle, Vector3.up) * transform.forward;
+            float rayAngle;
 
-            // 指定距離内でRayに当たったColliderをすべて取得する
-            RaycastHit[] hits = Physics.RaycastAll(origin, direction, distance);
-            float nearestHitDistance = float.PositiveInfinity;
-            Vector3 endPosition = origin + direction * distance;
-
-            foreach (RaycastHit hit in hits)
+            if (isFullCircle)
             {
+                // 360度の場合は円周上に均等配置
+                rayAngle = -180f
+                    + (360f / pointCount) * i;
+            }
+            else
+            {
+                // 360度未満の場合は両端を含めて配置
+                rayAngle = -angle / 2f
+                    + (angle / (pointCount - 1)) * i;
+            }
+
+            // 敵の正面を基準にRayを回転
+            Vector3 direction =
+                Quaternion.AngleAxis(rayAngle, Vector3.up)
+                * transform.forward;
+
+            // Rayを飛ばしてColliderを取得
+            int hitCount = Physics.RaycastNonAlloc(
+                origin,
+                direction,
+                hits,
+                distance
+            );
+
+            float nearestHitDistance = float.PositiveInfinity;
+
+            Vector3 endPosition =
+                origin + direction * distance;
+
+            Collider nearestBlocker = null;
+
+            // すべてのヒットから最も近い障害物を探す
+            for (int j = 0; j < hitCount; j++)
+            {
+                RaycastHit hit = hits[j];
+
                 Collider hitCollider = hit.collider;
-                // 自分自身や子オブジェクトのColliderは検知対象から除外する
-                if (hitCollider.transform == transform || hitCollider.transform.IsChildOf(transform))
+
+                // 自分自身や子オブジェクトのColliderを除外
+                if (hitCollider.transform == transform ||
+                    hitCollider.transform.IsChildOf(transform))
                 {
                     continue;
                 }
 
-                currentHitColliders.Add(hitCollider);
-                if (!previousHitColliders.Contains(hitCollider))
+                // Playerに当たった場合は検知対象に追加
+                if (hitCollider.gameObject.name == "Player")
                 {
-                    // 新しく検知したColliderだけログに出力する
-                    Debug.Log($"Ray hit: {hitCollider.name}", hitCollider);
-                }
+                    hitColliders.Add(hitCollider);
 
-                if(hitCollider.name == "Player")
-                {
                     continue;
                 }
 
-                // Rayの終点を最も近いColliderのヒット位置にする
+                // 最も近い障害物を記録
                 if (hit.distance < nearestHitDistance)
                 {
                     nearestHitDistance = hit.distance;
+
                     endPosition = hit.point;
+
+                    nearestBlocker = hitCollider;
                 }
             }
 
-            // 計算した終点を配列に保存
+            // 最も近い障害物を検知対象に追加
+            if (nearestBlocker != null)
+            {
+                hitColliders.Add(nearestBlocker);
+            }
+
+            // Rayの終点を保存
             RayEndPoints[i] = endPosition;
         }
 
-        // 次フレームとの比較に備えて、ヒット集合を入れ替える
-        HashSet<Collider> previousFrameHits = previousHitColliders;
-        previousHitColliders = currentHitColliders;
-        currentHitColliders = previousFrameHits;
-        currentHitColliders.Clear();
+        // Playerを検知しているか
+        return hitColliders.Any(c => c.gameObject.name == "Player");
     }
-
 }

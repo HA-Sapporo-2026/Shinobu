@@ -1,9 +1,6 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
-using static UnityEngine.UI.Image;
 
 public class PlayerController : MonoBehaviour
 {
@@ -19,7 +16,7 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] float coolTime = 2f;
 
-    [SerializeField] bool invincibilityFlag = true;
+    //[SerializeField] bool invincibilityFlag = true;
 
     [SerializeField] float stepTime = 0.5f;
 
@@ -28,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Transform playerObject;
 
     [SerializeField] PlayerAlterEgoManager playerAlterEgoManager;
+
     float alterEgoTime;
 
     [SerializeField] float wallCollisionToleranceRange = 0.5f; // 壁判定の範囲

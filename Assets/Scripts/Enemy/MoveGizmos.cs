@@ -1,17 +1,16 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class MoveGizmos : MonoBehaviour
 {
 
-    [SerializeField] EnemyMove enemyMove;
+    [SerializeField] EnemyNormalStats enemyMove;
 
     private void OnDrawGizmos()
     {
-        for (int i = 0; i < enemyMove.Position.Length - 1; i++)
+        for (int i = 0; i < enemyMove.Waypoint.Length - 1; i++)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawLine(enemyMove.Position[i], enemyMove.Position[i + 1]);
+            Gizmos.DrawLine(enemyMove.Waypoint[i], enemyMove.Waypoint[i + 1]);
         }
     }
 }

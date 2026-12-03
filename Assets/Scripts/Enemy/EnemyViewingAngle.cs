@@ -1,9 +1,8 @@
-using System.Net.Http.Headers;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class FanMeshGenerator : MonoBehaviour
+public class EnemyViewingAngle : MonoBehaviour
 {
     [SerializeField] EnemyViewing enemyViewing;
 
@@ -12,6 +11,7 @@ public class FanMeshGenerator : MonoBehaviour
     private Vector3[] vertices;
     private int[] triangles;
     private Color[] colors;
+
     private Material runtimeMaterial;
 
     private void Start()
@@ -22,47 +22,66 @@ public class FanMeshGenerator : MonoBehaviour
             return;
         }
 
-        // 共有マテリアルを変更しないよう複製し、色と透明描画を設定する
+        // 共有マテリアルを変更しないよう複製
         MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
+
         Material sharedMaterial = meshRenderer.sharedMaterial;
+
         if (sharedMaterial != null)
         {
             runtimeMaterial = new Material(sharedMaterial);
+
             meshRenderer.sharedMaterial = runtimeMaterial;
 
-            runtimeMaterial.SetColor("_BaseColor", enemyViewing.Color);
-            runtimeMaterial.SetTexture("_BaseMap", Texture2D.whiteTexture);
+            runtimeMaterial.SetColor(
+                "_BaseColor",
+                enemyViewing.Color
+            );
+
+            runtimeMaterial.SetTexture(
+                "_BaseMap",
+                Texture2D.whiteTexture
+            );
 
             ConfigureTransparentMaterial(runtimeMaterial);
         }
 
-        mesh = new Mesh(); 
+        // メッシュを生成
+        mesh = new Mesh();
 
         GetComponent<MeshFilter>().mesh = mesh;
     }
 
-    // EnemyViewingのUpdate()でレイが更新された「後」にメッシュを構築するためLateUpdateを使用
     private void LateUpdate()
     {
-        if (enemyViewing == null || enemyViewing.RayEndPoints == null)
+        if (enemyViewing == null ||
+            enemyViewing.RayEndPoints == null ||
+            mesh == null)
         {
             return;
         }
 
         Vector3[] endPoints = enemyViewing.RayEndPoints;
+
         int pointCount = endPoints.Length;
+
         if (pointCount < 2)
         {
             return;
         }
 
-        int segments = pointCount - 1;
+        // 360度なら最後と最初を接続する
+        int segments = Mathf.Approximately(enemyViewing.Angle, 360f)? 
+            pointCount : pointCount - 1;
 
-        // 配列サイズが未初期化または変更された場合のみ確保（GC発生防止）
-        if (vertices == null || vertices.Length != pointCount + 1)
+        // 配列サイズが変わった場合のみ再確保
+        if (vertices == null  || vertices.Length != pointCount + 1 ||
+            triangles == null ||triangles.Length != segments * 3)
         {
             vertices = new Vector3[pointCount + 1];
+
             triangles = new int[segments * 3];
+
             colors = new Color[pointCount + 1];
 
             for (int i = 0; i < colors.Length; i++)
@@ -70,25 +89,38 @@ public class FanMeshGenerator : MonoBehaviour
                 colors[i] = Color.white;
             }
 
+            // 三角形を構築
             for (int i = 0; i < segments; i++)
             {
                 int triIndex = i * 3;
-                triangles[triIndex] = 0;         // 中心点
-                triangles[triIndex + 1] = i + 1; // 現在のレイの終点
-                triangles[triIndex + 2] = i + 2; // 次のレイの終点
+
+                // 中心点
+                triangles[triIndex] = 0;
+
+                // 現在のRayの終点
+                triangles[triIndex + 1] = i + 1;
+
+                // 次のRayの終点
+                // 最後の場合は最初のRayに戻る
+                triangles[triIndex + 2] =
+                    (i + 1) % pointCount + 1;
             }
         }
 
-        // 0番目は中心点（EnemyViewingの原点と一致させる）
-        vertices[0] = transform.InverseTransformPoint(enemyViewing.transform.position);
+        // 中心点を設定
+        vertices[0] = transform.InverseTransformPoint(
+            enemyViewing.transform.position
+        );
 
-        // 1. EnemyViewingが計算した各レイの終点（ワールド座標）をローカル座標に変換して頂点にする
+        // Rayの終点をローカル座標に変換
         for (int i = 0; i < pointCount; i++)
         {
-            vertices[i + 1] = transform.InverseTransformPoint(endPoints[i]);
+            vertices[i + 1] = transform.InverseTransformPoint(
+                endPoints[i]
+            );
         }
 
-        // 2. メッシュにデータを適用
+        // メッシュにデータを適用
         mesh.Clear();
         mesh.vertices = vertices;
         mesh.triangles = triangles;
@@ -120,18 +152,21 @@ public class FanMeshGenerator : MonoBehaviour
 
         if (supportsSurfaceMode || supportsStandardMode)
         {
-            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            material.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);
+            material.SetFloat("_DstBlend",(float)BlendMode.OneMinusSrcAlpha);
+
             if (material.HasProperty("_SrcBlendAlpha"))
             {
-                material.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+                material.SetFloat("_SrcBlendAlpha",(float)BlendMode.One);
             }
+
             if (material.HasProperty("_DstBlendAlpha"))
             {
-                material.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+                material.SetFloat("_DstBlendAlpha",(float)BlendMode.OneMinusSrcAlpha);
             }
+
             material.SetFloat("_ZWrite", 0f);
-            material.SetOverrideTag("RenderType", "Transparent");
+            material.SetOverrideTag("RenderType","Transparent");
             material.renderQueue = (int)RenderQueue.Transparent;
         }
     }
@@ -141,6 +176,11 @@ public class FanMeshGenerator : MonoBehaviour
         if (runtimeMaterial != null)
         {
             Destroy(runtimeMaterial);
+        }
+
+        if (mesh != null)
+        {
+            Destroy(mesh);
         }
     }
 }
