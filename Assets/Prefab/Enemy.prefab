@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e47d4486770c9174098d79ce2cdc478b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FanMeshGenerator
-  enemyViewing: {fileID: 0}
+  enemyViewing: {fileID: 8178625453730485071}
 --- !u!1 &8301092976875044394
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,6 +113,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3267835078629018458}
+  - component: {fileID: 3144661215969359790}
+  - component: {fileID: 8380580618379998100}
+  - component: {fileID: 4394732921834520924}
+  - component: {fileID: 7672542704277227808}
+  - component: {fileID: 8178625453730485071}
+  - component: {fileID: 1532449993856744791}
   - component: {fileID: 6807208283437997069}
   - component: {fileID: 1745936326480219341}
   m_Layer: 0
@@ -131,7 +137,7 @@ Transform:
   m_GameObject: {fileID: 8301092976875044394}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11, y: 0.6, z: -1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -140,6 +146,108 @@ Transform:
   - {fileID: 7709147110831127121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3144661215969359790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc7f373ce6f1064b87493f0bfa42b38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStateMachine
+  enemyNormalStats: {fileID: 8380580618379998100}
+  enemyChaseStats: {fileID: 4394732921834520924}
+  enemyLossStats: {fileID: 7672542704277227808}
+  enemyViewing: {fileID: 8178625453730485071}
+--- !u!114 &8380580618379998100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca087335a2916c44bb5d7538836d4e57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyNormalStats
+  rigidbody3d: {fileID: 6807208283437997069}
+  moveSpeed: 5
+  searchAngle: 90
+  searchDistance: 5
+  rookTime: 1
+--- !u!114 &4394732921834520924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3436bfbc74fca049bec85867861ad8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseStats
+  navMeshAgent: {fileID: 1532449993856744791}
+  searchAngle: 360
+  searchDistance: 5
+--- !u!114 &7672542704277227808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ba4b47fbd3e244d8e1742af3973024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLossStats
+  navMeshAgent: {fileID: 1532449993856744791}
+  searchAngle: 90
+  searchDistance: 5
+--- !u!114 &8178625453730485071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 392b10e61b6b20f4eb756a3ce55b626d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyViewing
+  rayCount: 30
+  angle: 90
+  distance: 5
+  rayOriginYOffset: 0.5
+  color: {r: 1, g: 0, b: 0, a: 1}
+--- !u!195 &1532449993856744791
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!54 &6807208283437997069
 Rigidbody:
   m_ObjectHideFlags: 0
