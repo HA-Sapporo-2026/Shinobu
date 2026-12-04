@@ -10,6 +10,8 @@ public class EnemyStateMachine : MonoBehaviour
 
     [SerializeField] EnemyLossStats enemyLossStats;
 
+    [SerializeField] EnemyAliisStats enemyAliisStats;
+
     [SerializeField] EnemyViewing enemyViewing;
 
     EnemyManager enemyManager;
@@ -57,9 +59,16 @@ public class EnemyStateMachine : MonoBehaviour
             enemyViewing,transform,
             enemyLossStats.SearchAngle,enemyLossStats.SearchDistance));
 
-        stateMachine.SetInitialState<EnemyMove>();
+        stateMachine.Register(new EnemyAliisState(
+            transform,
+            enemyAliisStats.Rigidbody3d,
+            enemyViewing,
+            enemyAliisStats.JumpTime,
+            enemyAliisStats.JumpHeight
+            ));
 
-        
+
+        stateMachine.SetInitialState<EnemyMove>();
     }
 
     // Update is called once per frame

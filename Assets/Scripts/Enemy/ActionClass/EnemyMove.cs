@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class EnemyMove : IState
 {
@@ -53,13 +54,15 @@ public class EnemyMove : IState
     public void Exit()
     {
         rigidbody3d.linearVelocity = Vector3.zero;
+
+        rigidbody3d.rotation = Quaternion.LookRotation(transform.forward);
     }
 
     public void Update(StateMachine stateMachine)
     {
         if (enemyViewing.TryGetPlayerInRange(searchAngle, searchDistance))
         {
-            stateMachine.ChangeState<EnemyChase>();
+            stateMachine.ChangeState<EnemyAliisState>();
         }
 
         Vector3 position = transform.position;

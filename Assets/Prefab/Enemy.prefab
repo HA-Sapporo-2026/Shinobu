@@ -115,6 +115,7 @@ GameObject:
   - component: {fileID: 3267835078629018458}
   - component: {fileID: 3144661215969359790}
   - component: {fileID: 8380580618379998100}
+  - component: {fileID: 8094684215589694144}
   - component: {fileID: 4394732921834520924}
   - component: {fileID: 7672542704277227808}
   - component: {fileID: 8178625453730485071}
@@ -161,6 +162,7 @@ MonoBehaviour:
   enemyNormalStats: {fileID: 8380580618379998100}
   enemyChaseStats: {fileID: 4394732921834520924}
   enemyLossStats: {fileID: 7672542704277227808}
+  enemyAliisStats: {fileID: 8094684215589694144}
   enemyViewing: {fileID: 8178625453730485071}
 --- !u!114 &8380580618379998100
 MonoBehaviour:
@@ -179,6 +181,21 @@ MonoBehaviour:
   searchAngle: 90
   searchDistance: 5
   rookTime: 1
+--- !u!114 &8094684215589694144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8301092976875044394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6691076a239f094b83cdc558b5cace3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAliisStats
+  rigidbody3d: {fileID: 6807208283437997069}
+  jumpHeight: 1
+  jumpTime: 0.5
 --- !u!114 &4394732921834520924
 MonoBehaviour:
   m_ObjectHideFlags: 0
