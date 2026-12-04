@@ -19225,7 +19225,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &728920586
 Light:
   m_ObjectHideFlags: 0
@@ -19600,12 +19600,14 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 64
-  viewDistance: 12
+  viewDistance: 30
   rayHeight: 1
-  rayCount: 128
-  boundaryPadding: 2
-  textureSize: 128
-  updateInterval: 0.08
+  rayCount: 256
+  boundaryPadding: 0.5
+  textureSize: 256
+  updateInterval: 0.02
+  rayChangeThreshold: 0.005
+  debugShowAllMask: 0
 --- !u!1 &1341549853
 GameObject:
   m_ObjectHideFlags: 0
