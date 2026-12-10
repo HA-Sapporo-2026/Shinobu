@@ -48,6 +48,11 @@ public class StateMachine
         currentState?.Enter();
     }
 
+    public TState GetState<TState>() where TState : IState
+    {
+        return (TState)states.First(x => x.GetType() == typeof(TState));
+    }
+
     public void ChangeState<TState>(IState state) where TState : EnemyRotation 
     {
         // 切り替えたい状態が登録されているかを確認する

@@ -45,9 +45,6 @@ public class FadeManader : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-
-
         if (!isFading) return;
 
         if (fadeBox == null || fadeBox.Length == 0) return;
@@ -120,7 +117,8 @@ public class FadeManader : MonoBehaviour
         OnFadeOut();
 
     }
-    public void OnFadeIn(string SceneName)
+    
+    public void OnFadeIn(string sceneName)
     {
         if (isLoading)
             return;
@@ -141,7 +139,7 @@ public class FadeManader : MonoBehaviour
         isFading = true;
         fadeStop = false;
 
-        nextSceneName = SceneName;
+        nextSceneName = sceneName;
 
         for (int i  = 0; i < fadeBox.Length; i++)
         {

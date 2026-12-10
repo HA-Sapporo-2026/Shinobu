@@ -12,6 +12,8 @@ public class PlayerStateMachine : MonoBehaviour
 
     [SerializeField] PlayerHideStats hideStats;
 
+    [SerializeField] PlayerDamageStats damageStats;
+
     void Start()
     {
         stateMachine = new StateMachine();
@@ -43,6 +45,15 @@ public class PlayerStateMachine : MonoBehaviour
             hideStats.Rigidbody3d
             ));
 
+        stateMachine.Register(new PlayerDamageState(
+            transform,
+            damageStats.Rigidbody3d,
+            damageStats.DamegaTime,
+            damageStats.KnockbackDistance,
+            damageStats.RotationSpeed,
+            damageStats.Health
+            ));
+
         stateMachine.SetInitialState<PlayerMoveState>();
     }
 
@@ -50,5 +61,14 @@ public class PlayerStateMachine : MonoBehaviour
     void Update()
     {
         stateMachine?.Update();
+    }
+
+    public void OnDamage(Collider other)
+    {
+        PlayerDamageState state = stateMachine.GetState<PlayerDamageState>();
+
+        state.SetTarget(other.transform);
+
+        stateMachine?.ChangeState<PlayerDamageState>();
     }
 }

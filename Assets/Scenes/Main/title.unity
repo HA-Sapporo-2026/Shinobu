@@ -873,7 +873,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c56eff8599189d34e8b7f773fcdd89fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleManager
-  StartSceneName: "\u8A66\u3057"
+  StartSceneName: mainInGame
   startFadeTime: 0.5
   endFadeTime: 1
   bgmClip: {fileID: 8300000, guid: 3542f81ce1fdcc24e90c817061d2b4dc, type: 3}
@@ -2211,6 +2211,7 @@ MonoBehaviour:
       m_Action: Player Choose
       m_Flags: 8
     m_Flags: 0
+    m_Priority: 0
   enter:
     m_Name: Enter
     m_Type: 0
@@ -2236,6 +2237,7 @@ MonoBehaviour:
       m_Action: Enter
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
   start: {fileID: 858724800}
   end: {fileID: 646059195}
   setting: {fileID: 1298876885}
