@@ -18930,6 +18930,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2234514418122691561, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      propertyPath: damageStats
+      value: 
+      objectReference: {fileID: 1308138826}
     - target: {fileID: 2440322694496467814, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
       propertyPath: m_Name
       value: Player
@@ -19001,6 +19005,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1766693986}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2440322694496467814, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 1308138826}
     - targetCorrespondingSourceObject: {fileID: 2440322694496467814, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1308138817}
@@ -19608,6 +19615,28 @@ MonoBehaviour:
   updateInterval: 0.02
   rayChangeThreshold: 0.005
   debugShowAllMask: 0
+--- !u!54 &1308138820 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 5112638937676296117, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
+  m_PrefabInstance: {fileID: 208133065}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1308138826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308138799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c94a1ae45305647a8de77bea31daf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageStats
+  damegeTime: 0
+  knockbackDistance: 0
+  rotationSpeed: 0
+  rigidbody3d: {fileID: 1308138820}
+  health: 0
 --- !u!1 &1341549853
 GameObject:
   m_ObjectHideFlags: 0

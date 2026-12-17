@@ -58,8 +58,7 @@ Shader "Custom/PlayerVisibilityFullscreen"
                 );
 
                 // スクリーンUV
-                float2 screenUV =
-                    input.positionCS.xy / _ScaledScreenParams.xy;
+                float2 screenUV = input.texcoord;
 
                 // Depth取得
                 float rawDepth = SampleSceneDepth(screenUV);

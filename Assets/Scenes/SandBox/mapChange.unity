@@ -7047,6 +7047,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 3439318591318456152, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 03e49ab76bfd0354685bed00a0780ebc, type: 2}
     - target: {fileID: 3439729522277322952, guid: 740b36d135f27c440b2ce9bd2f02c3d3, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -19373,6 +19377,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1359684473}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1128831683 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9065796947124055099, guid: b329806a120ca5a499d6f6cbb0b42093, type: 3}
+  m_PrefabInstance: {fileID: 2133567609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1128831685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128831683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: f929b54ed86ba04439e4ea429fe74fd6, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &1184468314
 GameObject:
   m_ObjectHideFlags: 0
@@ -19971,7 +20012,7 @@ MonoBehaviour:
   textureSize: 256
   updateInterval: 0.02
   rayChangeThreshold: 0.005
-  debugShowAllMask: 1
+  debugShowAllMask: 0
 --- !u!54 &2057484883 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 5112638937676296117, guid: af71db7a4e75edd46b5b671184e0bff0, type: 3}
@@ -20655,6 +20696,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 1709772166738952468, guid: b329806a120ca5a499d6f6cbb0b42093, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2a88ce8fe4c382e4ea8b82b128776c91, type: 2}
     - target: {fileID: 1725678556256260901, guid: b329806a120ca5a499d6f6cbb0b42093, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -23142,7 +23187,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9065796947124055099, guid: b329806a120ca5a499d6f6cbb0b42093, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1128831685}
   m_SourcePrefab: {fileID: 100100000, guid: b329806a120ca5a499d6f6cbb0b42093, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
