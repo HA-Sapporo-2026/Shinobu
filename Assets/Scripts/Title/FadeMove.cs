@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class FadeMove : MonoBehaviour
@@ -58,7 +57,6 @@ public class FadeMove : MonoBehaviour
         {
             leftAndRight = false;
         }
-        
     }
 
     // Update is called once per frame

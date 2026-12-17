@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class FadeManader : MonoBehaviour
 {
-
     public FadeMove[] fadeBox;
 
     public bool fade;
@@ -19,6 +18,7 @@ public class FadeManader : MonoBehaviour
     public RawImage[] rightPicture;
 
     bool fadeStop;
+
     bool isFading;
 
     bool isLoading;
@@ -103,7 +103,6 @@ public class FadeManader : MonoBehaviour
         // シーン切り替え完了
         isLoading = false;
         fadeStop = false;
-
 
 
         yield return Resources.UnloadUnusedAssets();

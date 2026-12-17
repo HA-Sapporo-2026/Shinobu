@@ -542,6 +542,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d685df168bab74bbea553f76cb1fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fade
+  startMoveSpeed: 0
+  stopPosition: 0
+  startPosition: 0
+  fadeInOut: 0
+  stop: 0
+  rectTransform: {fileID: 0}
+  moveSpeed: 0
+  leftAndRight: 0
 --- !u!114 &208784661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4298,7 +4306,7 @@ MonoBehaviour:
   - {fileID: 1798763293}
   - {fileID: 1493902723}
   - {fileID: 1622763443}
-  fade: 0
+  fade: 1
   screenFadeDuration: 1
   leftPicture:
   - {fileID: 932853086}
