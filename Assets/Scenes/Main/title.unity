@@ -503,7 +503,6 @@ GameObject:
   - component: {fileID: 208784659}
   - component: {fileID: 208784662}
   - component: {fileID: 208784661}
-  - component: {fileID: 208784660}
   m_Layer: 5
   m_Name: Fade
   m_TagString: Untagged
@@ -530,26 +529,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &208784660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 208784658}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58d685df168bab74bbea553f76cb1fe0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Fade
-  startMoveSpeed: 0
-  stopPosition: 0
-  startPosition: 0
-  fadeInOut: 0
-  stop: 0
-  rectTransform: {fileID: 0}
-  moveSpeed: 0
-  leftAndRight: 0
 --- !u!114 &208784661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3409,7 +3388,7 @@ GameObject:
   - component: {fileID: 1493902722}
   - component: {fileID: 1493902725}
   - component: {fileID: 1493902724}
-  - component: {fileID: 1493902723}
+  - component: {fileID: 1493902726}
   m_Layer: 5
   m_Name: fusuma_1
   m_TagString: Untagged
@@ -3443,23 +3422,6 @@ RectTransform:
   m_AnchoredPosition: {x: -1300, y: 0}
   m_SizeDelta: {x: 640, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1493902723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1493902721}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a99c885078716d843aba5b882f185526, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FadeMove
-  startMoveSpeed: 500
-  stopPosition: -320
-  startPosition: -1300
-  fadeInOut: 0
-  stop: 0
 --- !u!114 &1493902724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3495,6 +3457,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1493902721}
   m_CullTransparentMesh: 1
+--- !u!114 &1493902726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493902721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 240370b217f7d3e4eaba4a66bceb7697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeTransition
+  startMoveSpeed: 500
+  stopPosition: -320
+  startPosition: -1300
 --- !u!1 &1522542807
 GameObject:
   m_ObjectHideFlags: 0
@@ -4194,10 +4171,11 @@ GameObject:
   - component: {fileID: 1673237979}
   - component: {fileID: 1673237978}
   - component: {fileID: 1673237977}
+  - component: {fileID: 1673237981}
   - component: {fileID: 1673237976}
   - component: {fileID: 1673237980}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: FadeManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4296,7 +4274,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1673237975}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39731fad85f74d7478e07d574ae7b503, type: 3}
   m_Name: 
@@ -4304,7 +4282,7 @@ MonoBehaviour:
   fadeBox:
   - {fileID: 153590004}
   - {fileID: 1798763293}
-  - {fileID: 1493902723}
+  - {fileID: 0}
   - {fileID: 1622763443}
   fade: 1
   screenFadeDuration: 1
@@ -4323,6 +4301,21 @@ MonoBehaviour:
   - {fileID: 912266477}
   - {fileID: 1920152188}
   openClose: {fileID: 8300000, guid: 758e6b52b461a3940b58fe74f6c6d70e, type: 3}
+--- !u!114 &1673237981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673237975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 514d1575c7eab7944a810fbf67b3f79f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FadeManager
+  dontDestroyOnLoad: 0
+  fadeTransitions:
+  - {fileID: 1493902726}
 --- !u!1 &1683096758
 GameObject:
   m_ObjectHideFlags: 0

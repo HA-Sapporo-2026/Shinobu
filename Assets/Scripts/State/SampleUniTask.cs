@@ -1,39 +1,44 @@
 using Cysharp.Threading.Tasks;
-using System.Collections;
+using System.Threading;
 using UnityEngine;
+using UnityEngine.InputSystem;
+
 
 public class SampleUniTask : MonoBehaviour
 {
+    CancellationTokenSource cts; 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //StartCoroutine(FooCoroutine());
+        cts = new CancellationTokenSource();
 
-        FooAsync().Forget();
+        //HelloAsync(destroyCancellationToken).Forget();
+        WorldAsync(cts.Token).Forget();
     }
 
-
-    IEnumerator FooCoroutine()
+    private void Update()
     {
-        Debug.Log("Coroutine.Enter");
-        yield return new WaitForSeconds(1f);
-        Debug.Log("Coroutine.Exit");
+        if(Keyboard.current.enterKey.wasPressedThisFrame)
+        {
+            cts?.Cancel();
+            cts = null;
+        }
     }
 
-    async UniTask FooAsync()
+    async UniTask HelloAsync(CancellationToken ct)
     {
-        Debug.Log("Unitask.Enter");
-        await UniTask.WaitForSeconds(1.0f);
-        Debug.Log("BarAsync Srart");
-        int value = await BarAsync();
-        Debug.Log($"Unitask.Exit:{value}");
+        await UniTask.WaitForSeconds(2.0f, cancellationToken : ct);
+        Debug.Log("Hello");
     }
 
-    async UniTask<int> BarAsync()
+    async UniTask WorldAsync(CancellationToken ct)
     {
-        Debug.Log("BarAsync.Enter");
-        await UniTask.WaitForSeconds(1.0f);
-        Debug.Log("BarAsync.Exit");
-        return 1;
+        while (!ct.IsCancellationRequested)
+        {
+            Debug.Log("Hello World");
+            await UniTask.Yield(ct);
+        }
     }
+
 }

@@ -1,45 +1,25 @@
+using Cysharp.Threading.Tasks;
+using System.Xml.Serialization;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FadeManager : SingletonMonoBehaviour<FadeManager>
 {
-    StateMachine stateMachine;
-
-    [SerializeField] FadeStats fadeStats;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        stateMachine = new StateMachine();
-
-        stateMachine.Register(new FadeInState(
-            fadeStats.RectTransform,
-            fadeStats.StartMoveSpeed,
-            fadeStats.StartPosition,
-            fadeStats.StopPosition,
-            fadeStats.Acceleration
-            ));
-
-        stateMachine.Register(new FadeOutState(
-           fadeStats.RectTransform,
-           fadeStats.StartMoveSpeed,
-           fadeStats.StartPosition,
-           fadeStats.StopPosition,
-           fadeStats.Acceleration
-           ));
-
-        stateMachine.Register(new WaitingState());
-
-        stateMachine.SetInitialState<WaitingState>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        stateMachine?.Update();
-    }
+    [SerializeField] FadeTransition[] fadeTransitions; 
 
     public void FadeIn()
     {
-        stateMachine.ChangeState<FadeInState>();
+        UniTask.WhenAll(fadeTransitions[0].FadeInAsync(destroyCancellationToken),
+            fadeTransitions[1].FadeInAsync(destroyCancellationToken),
+            fadeTransitions[2].FadeInAsync(destroyCancellationToken),
+            fadeTransitions[3].FadeInAsync(destroyCancellationToken)).Forget();
+    }
+
+    void Update()
+    {
+        if(Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            FadeIn();
+        }
     }
 }
